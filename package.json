@@ -1,4 +1,27 @@
 {
+  "main": "main.js",
   "name": "portfolio",
-  "packageManager": "yarn@4.10.3"
+  "packageManager": "yarn@4.10.3",
+  "dependencies": {
+    "marked": "^16.4.0",
+    "nunjucks": "^3.2.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.37.0",
+    "eslint": "^9.37.0",
+    "globals": "^16.4.0",
+    "http-server": "^14.1.1",
+    "nodemon": "^3.1.10",
+    "prettier": "3.6.2"
+  },
+  "scripts": {
+    "build": "yarn node main.js",
+    "dev": "node scripts/dev-server.js",
+    "new-post": "node scripts/new-post.js",
+    "serve": "yarn build && http-server dist -p 3000 -o",
+    "serve:reload": "nodemon --config nodemon.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write ."
+  }
 }

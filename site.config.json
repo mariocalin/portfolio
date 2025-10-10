@@ -1,0 +1,26 @@
+{
+  "site": {
+    "name": "Mario's Portfolio",
+    "description": "Personal portfolio and blog",
+    "baseUrl": "https://yourportfolio.com",
+    "language": "en",
+    "author": {
+      "name": "Mario",
+      "email": "your-email@example.com"
+    }
+  },
+  "sitemap": {
+    "changefreq": {
+      "home": "weekly",
+      "blog": "daily",
+      "curriculum": "monthly",
+      "posts": "monthly"
+    },
+    "priority": {
+      "home": "1.0",
+      "blog": "0.8",
+      "curriculum": "0.8",
+      "posts": "0.7"
+    }
+  }
+}

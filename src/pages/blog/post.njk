@@ -1,0 +1,32 @@
+{% extends "../base.njk" %}
+
+{% block title %}{{ post.title }} - My Portfolio{% endblock %}
+
+{% block content %}
+<main class="blog-post">
+    <header class="post-header">
+        <h1>{{ post.title }}</h1>
+        <div class="post-meta">
+            <time datetime="{{ post.date }}">{{ post.date | dateFormat('readable') }}</time>
+            <span class="reading-time">{{ post.readingTime }} min read</span>
+        </div>
+        {% if post.tags %}
+        <div class="post-tags">
+            {% for tag in post.tags %}
+            <span class="tag">{{ tag }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </header>
+
+    <article class="post-content">
+        {{ post.content | safe }}
+    </article>
+
+    <footer class="post-footer">
+        <nav class="post-navigation">
+            <a href="/blog" class="back-to-blog">← Back to blog</a>
+        </nav>
+    </footer>
+</main>
+{% endblock %}
