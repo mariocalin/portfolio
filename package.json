@@ -20,7 +20,7 @@
     "build": "yarn clean && yarn node main.js",
     "dev": "node scripts/dev-server.js",
     "new-post": "node scripts/new-post.js",
-    "serve": "yarn build && http-server dist -p 3000 -o",
+    "serve": "http-server dist -p 3000 -o",
     "serve:reload": "nodemon --config nodemon.json",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

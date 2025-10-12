@@ -29,7 +29,7 @@ class BlogRenderer {
       return [];
     }
 
-    // Cargar solo posts de Markdown
+    // Load only Markdown posts
     return loadAllMarkdownPosts(postsDir);
   }
 

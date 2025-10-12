@@ -2,17 +2,17 @@ const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
 
-/**
- * Parsea un archivo Markdown con frontmatter
- * @param {string} content - Contenido del archivo Markdown
- * @returns {Object} - Objeto con metadata y contenido HTML
+
+/** Parse a Markdown file with frontmatter
+ * @param {string} content - Content of the Markdown file
+ * @returns {Object} - Object with metadata and HTML content
  */
 function parseMarkdownWithFrontmatter(content) {
   const frontmatterRegex = /^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/;
   const match = content.match(frontmatterRegex);
 
   if (!match) {
-    // Si no hay frontmatter, devolver solo el contenido
+    // If there's no frontmatter, return only the content
     return {
       metadata: {},
       content: marked(content),
@@ -29,10 +29,11 @@ function parseMarkdownWithFrontmatter(content) {
   };
 }
 
+
 /**
- * Parsea el frontmatter YAML simple
- * @param {string} frontmatter - String del frontmatter
- * @returns {Object} - Objeto con los metadatos
+ * Parse the frontmatter YAML
+ * @param {string} frontmatter - Frontmatter string
+ * @returns {Object} - Object with metadata
  */
 function parseFrontmatter(frontmatter) {
   const metadata = {};
@@ -48,7 +49,7 @@ function parseFrontmatter(frontmatter) {
     const key = trimmedLine.substring(0, colonIndex).trim();
     let value = trimmedLine.substring(colonIndex + 1).trim();
 
-    // Remover comillas si existen
+    // Remove surrounding quotes
     if (
       (value.startsWith('"') && value.endsWith('"')) ||
       (value.startsWith("'") && value.endsWith("'"))
@@ -56,7 +57,7 @@ function parseFrontmatter(frontmatter) {
       value = value.slice(1, -1);
     }
 
-    // Parsear arrays simples
+    //  Parse arrays (comma-separated values)
     if (value.startsWith('[') && value.endsWith(']')) {
       value = value
         .slice(1, -1)
@@ -70,17 +71,17 @@ function parseFrontmatter(frontmatter) {
   return metadata;
 }
 
-/**
- * Lee y procesa un archivo Markdown
- * @param {string} filePath - Ruta al archivo Markdown
- * @returns {Object} - Post procesado con metadata y contenido
+/** 
+ * Load a Markdown post from a file
+ * @param {string} filePath - Path to the Markdown file
+ * @returns {Object} - Processed post with metadata and content
  */
 function loadMarkdownPost(filePath) {
   try {
     const content = fs.readFileSync(filePath, 'utf-8');
     const { metadata, content: htmlContent } = parseMarkdownWithFrontmatter(content);
 
-    // Generar slug desde el nombre del archivo si no existe
+    // Generate slug from filename if it doesn't exist
     if (!metadata.slug) {
       metadata.slug = path.basename(filePath, '.md');
     }
@@ -97,9 +98,9 @@ function loadMarkdownPost(filePath) {
 }
 
 /**
- * Carga todos los posts Markdown de un directorio
- * @param {string} postsDir - Directorio de posts
- * @returns {Array} - Array de posts procesados
+ * Load all Markdown posts from a directory
+ * @param {string} postsDir - Directory of posts
+ * @returns {Array} - Array of processed posts
  */
 function loadAllMarkdownPosts(postsDir) {
   try {
@@ -119,12 +120,12 @@ function loadAllMarkdownPosts(postsDir) {
 }
 
 /**
- * Configura marked con opciones personalizadas
+ * Configure marked with custom options
  */
 function configureMarkdown() {
   marked.setOptions({
     highlight: function (code, _lang) {
-      // Aquí podrías integrar highlight.js si quisieras
+      // Here you could integrate highlight.js if you wanted
       return code;
     },
     langPrefix: 'hljs language-',
@@ -133,7 +134,7 @@ function configureMarkdown() {
   });
 }
 
-// Configurar marked al cargar el módulo
+// Configure marked when loading the module
 configureMarkdown();
 
 module.exports = {

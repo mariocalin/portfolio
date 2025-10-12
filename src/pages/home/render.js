@@ -20,11 +20,10 @@ class HomeRenderer {
       name: 'Mario Calín Sánchez',
       title: 'Software Engineer',
       bio: "I'm a passionate developer focused on creating innovative web solutions. I specialize in JavaScript, React, and Node.js, and enjoy tackling new technical challenges.",
-      avatar: '/assets/avatar.jpg',
+      avatar: '/assets/profile.jpg',
       social: {
-        github: 'https://github.com/your-username',
-        linkedin: 'https://linkedin.com/in/your-profile',
-        twitter: 'https://twitter.com/your-username',
+        github: 'https://github.com/mariocalin',
+        linkedin: 'https://www.linkedin.com/in/mario-calin-sanchez/',
         email: 'your@email.com',
       },
     };
