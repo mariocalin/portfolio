@@ -2,7 +2,6 @@ const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
 
-
 /** Parse a Markdown file with frontmatter
  * @param {string} content - Content of the Markdown file
  * @returns {Object} - Object with metadata and HTML content
@@ -28,7 +27,6 @@ function parseMarkdownWithFrontmatter(content) {
     content: htmlContent,
   };
 }
-
 
 /**
  * Parse the frontmatter YAML
@@ -71,7 +69,7 @@ function parseFrontmatter(frontmatter) {
   return metadata;
 }
 
-/** 
+/**
  * Load a Markdown post from a file
  * @param {string} filePath - Path to the Markdown file
  * @returns {Object} - Processed post with metadata and content

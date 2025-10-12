@@ -47,7 +47,6 @@ initialBuild.on('close', code => {
         process.exit(0);
       });
     }, 2000);
-
   } else {
     console.error('❌ Initial build failed');
     process.exit(1);
