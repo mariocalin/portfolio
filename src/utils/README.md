@@ -10,8 +10,8 @@ This utility provides a centralized way to handle Nunjucks template rendering wi
 const { render, renderString } = require('../utils/nunjucks');
 
 // Render a template file
-const html = render('blog/post.njk', { 
-    post: { title: 'My Post', content: 'Content here' } 
+const html = render('blog/post.njk', {
+  post: { title: 'My Post', content: 'Content here' },
 });
 
 // Render a template string
@@ -28,15 +28,17 @@ const renderer = new NunjucksRenderer();
 
 // Create custom instance
 const customRenderer = createRenderer({
-    templatesPath: 'custom/path',
-    autoescape: false
+  templatesPath: 'custom/path',
+  autoescape: false,
 });
 ```
 
 ## Available Filters
 
 ### `dateFormat`
+
 Formats dates in different styles:
+
 - `readable`: "October 10, 2024"
 - `short`: "Oct 10, 2024"
 - default: "2024-10-10"
@@ -48,6 +50,7 @@ Formats dates in different styles:
 ```
 
 ### `truncate`
+
 Truncates text to specified length:
 
 ```nunjucks
@@ -56,6 +59,7 @@ Truncates text to specified length:
 ```
 
 ### `slug`
+
 Generates URL-friendly slugs:
 
 ```nunjucks
@@ -64,6 +68,7 @@ Generates URL-friendly slugs:
 ```
 
 ### `html` (safe)
+
 Renders HTML without escaping:
 
 ```nunjucks
@@ -73,11 +78,13 @@ Renders HTML without escaping:
 ## Global Variables
 
 ### Automatic globals
+
 - `currentYear`: Current year (e.g., 2024)
 - `isDevelopment`: true if NODE_ENV !== 'production'
 - `isProduction`: true if NODE_ENV === 'production'
 
 ### Global functions
+
 - `range(start, end)`: Generate array of numbers
 - `formatDate(date, format)`: Format date (same as filter)
 
@@ -100,8 +107,8 @@ Renders HTML without escaping:
 ```javascript
 const { addFilter } = require('../utils/nunjucks');
 
-addFilter('uppercase', function(str) {
-    return str.toUpperCase();
+addFilter('uppercase', function (str) {
+  return str.toUpperCase();
 });
 ```
 

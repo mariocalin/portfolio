@@ -56,14 +56,14 @@ yarn format
 
 Posts are written in Markdown with YAML frontmatter:
 
-```markdown
+````markdown
 ---
-title: "My new post"
-slug: "my-new-post"
-date: "2024-10-10"
-excerpt: "Short description of the post"
-readingTime: "5"
-tags: ["javascript", "tutorial"]
+title: 'My new post'
+slug: 'my-new-post'
+date: '2024-10-10'
+excerpt: 'Short description of the post'
+readingTime: '5'
+tags: ['javascript', 'tutorial']
 ---
 
 # My new post
@@ -78,10 +78,12 @@ Post content in **Markdown**...
 ```javascript
 // Code with syntax highlighting
 function example() {
-    return "Hello world!";
+  return 'Hello world!';
 }
 ```
-```
+````
+
+````
 
 ## 🏃‍♂️ Quick usage
 
@@ -89,9 +91,10 @@ function example() {
    ```bash
    # Update baseUrl to your domain
    "baseUrl": "https://yourportfolio.com"
-   ```
+````
 
 2. **Create a new post:**
+
    ```bash
    yarn new-post "My experience with React" react,frontend,javascript
    ```
@@ -99,6 +102,7 @@ function example() {
 3. **Edit the generated post** in `src/pages/blog/posts/`
 
 4. **Build the site:**
+
    ```bash
    yarn build
    ```
@@ -116,6 +120,7 @@ yarn dev
 ```
 
 This will:
+
 - Build the site initially
 - Start an HTTP server on port 3000
 - Watch for changes in `src/`, `main.js`, and `scripts/`
@@ -146,16 +151,19 @@ yarn serve:reload
 The Nunjucks utility provides several custom filters and global variables:
 
 **Filters:**
+
 - `dateFormat('readable')`: "October 10, 2024"
 - `truncate(150)`: Truncate text to specified length
 - `slug`: Generate URL-friendly slugs
 - `html`: Render HTML without escaping
 
 **Globals:**
+
 - `currentYear`: Automatically updated current year
 - `isDevelopment`/`isProduction`: Environment detection
 
 **Example usage:**
+
 ```nunjucks
 <time>{{ post.date | dateFormat('readable') }}</time>
 <p>{{ post.excerpt | truncate(200) }}</p>
@@ -167,20 +175,23 @@ The Nunjucks utility provides several custom filters and global variables:
 The generator creates clean URLs without `.html` extensions:
 
 **URL Structure:**
+
 - Home: `/` → `dist/index.html`
 - Blog index: `/blog/` → `dist/blog/index.html`
 - Blog posts: `/blog/post-slug/` → `dist/blog/post-slug/index.html`
 - Resume: `/curriculum/` → `dist/curriculum/index.html`
 
 **Benefits:**
+
 - Better SEO and user experience
 - Professional-looking URLs
 - Easy to remember and share
 - Works with most static hosting providers
 
 **Hosting compatibility:**
+
 - ✅ Netlify (automatic support)
-- ✅ Vercel (automatic support)  
+- ✅ Vercel (automatic support)
 - ✅ GitHub Pages (with proper configuration)
 - ✅ Any server with directory index support
 
@@ -189,6 +200,7 @@ The generator creates clean URLs without `.html` extensions:
 The generator automatically creates an XML sitemap for better SEO:
 
 **Features:**
+
 - Automatically includes all pages and blog posts
 - Configurable priorities and update frequencies
 - Uses real post dates for `lastmod` values
@@ -196,6 +208,7 @@ The generator automatically creates an XML sitemap for better SEO:
 
 **Configuration:**
 The sitemap settings can be customized in `site.config.json`:
+
 ```json
 {
   "site": {
@@ -204,14 +217,14 @@ The sitemap settings can be customized in `site.config.json`:
   "sitemap": {
     "changefreq": {
       "home": "weekly",
-      "blog": "daily", 
+      "blog": "daily",
       "curriculum": "monthly",
       "posts": "monthly"
     },
     "priority": {
       "home": "1.0",
       "blog": "0.8",
-      "curriculum": "0.8", 
+      "curriculum": "0.8",
       "posts": "0.7"
     }
   }
@@ -219,12 +232,14 @@ The sitemap settings can be customized in `site.config.json`:
 ```
 
 **Generated sitemap includes:**
+
 - Home page (`/`) - Highest priority (1.0)
-- Blog index (`/blog/`) - High priority (0.8) 
+- Blog index (`/blog/`) - High priority (0.8)
 - Resume page (`/curriculum/`) - High priority (0.8)
 - Individual blog posts (`/blog/slug/`) - Medium priority (0.7)
 
 **SEO Benefits:**
+
 - Helps search engines discover all your content
 - Provides structured information about page importance
 - Indicates how frequently content is updated

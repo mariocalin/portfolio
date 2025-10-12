@@ -12,10 +12,12 @@
     "globals": "^16.4.0",
     "http-server": "^14.1.1",
     "nodemon": "^3.1.10",
-    "prettier": "3.6.2"
+    "prettier": "3.6.2",
+    "rimraf": "^6.0.1"
   },
   "scripts": {
-    "build": "yarn node main.js",
+    "clean": "rimraf dist",
+    "build": "yarn clean && yarn node main.js",
     "dev": "node scripts/dev-server.js",
     "new-post": "node scripts/new-post.js",
     "serve": "yarn build && http-server dist -p 3000 -o",
