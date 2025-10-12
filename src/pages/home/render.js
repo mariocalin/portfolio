@@ -37,7 +37,7 @@ class HomeRenderer {
         technologies: ['React', 'Node.js', 'MongoDB'],
         github: 'https://github.com/your-username/project1',
         demo: 'https://project1-demo.com',
-        image: '/assets/project1.jpg',
+        image: 'https://picsum.photos/400/200?random=1',
       },
       {
         title: 'Project 2',
@@ -45,7 +45,7 @@ class HomeRenderer {
         technologies: ['Vue.js', 'Express', 'PostgreSQL'],
         github: 'https://github.com/your-username/project2',
         demo: 'https://project2-demo.com',
-        image: '/assets/project2.jpg',
+        image: 'https://picsum.photos/400/200?random=2',
       },
     ];
   }
