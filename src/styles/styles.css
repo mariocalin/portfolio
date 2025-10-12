@@ -69,8 +69,8 @@
   --font-family-mono: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
 
   /* Layout */
-  --content-width: 800px;
   --container-width: 1200px;
+  --container-padding: var(--spacing-lg);
 }
 
 /* =================================
@@ -82,29 +82,52 @@
   box-sizing: border-box;
 }
 
+html {
+  height: 100%;
+  overflow-y: scroll; /* Fuerza siempre scrollbar vertical */
+}
+
 body {
   font-family: var(--font-family-sans);
   line-height: 1.6;
   color: var(--text-primary);
   background-color: var(--bg-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =================================
+   LAYOUT UTILITIES
+================================= */
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.content-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
 }
 
 /* =================================
    NAVIGATION
 ================================= */
 .main-nav {
-  background: var(--bg-primary);
-  border-bottom: 1px solid var(--border-light);
+  background: var(--primary-600);
+  border-bottom: 1px solid var(--primary-700);
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-lg);
 }
 
 .nav-container {
-  max-width: 1200px;
+  max-width: var(--container-width);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 var(--spacing-lg);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -115,12 +138,12 @@ body {
   font-weight: bold;
   font-size: 1.25rem;
   text-decoration: none;
-  color: var(--primary-600);
+  color: var(--text-inverse);
   transition: color 0.2s ease;
 }
 
 .nav-logo:hover {
-  color: var(--primary-700);
+  color: var(--primary-100);
 }
 
 .nav-menu {
@@ -131,14 +154,14 @@ body {
 
 .nav-menu a {
   text-decoration: none;
-  color: var(--text-secondary);
+  color: var(--text-inverse);
   font-weight: 500;
   transition: color 0.3s ease;
   position: relative;
 }
 
 .nav-menu a:hover {
-  color: var(--primary-600);
+  color: var(--primary-100);
 }
 
 .nav-menu a::after {
@@ -148,7 +171,7 @@ body {
   left: 0;
   width: 0;
   height: 2px;
-  background: var(--primary-500);
+  background: var(--primary-100);
   transition: width 0.3s ease;
 }
 
@@ -158,9 +181,9 @@ body {
 
 /* Contenido principal */
 main {
-  max-width: 1200px;
+  max-width: var(--container-width);
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: var(--spacing-2xl) var(--spacing-lg);
 }
 
 /* =================================
@@ -271,7 +294,7 @@ main {
   gap: var(--spacing-2xl);
   align-items: center;
   margin-bottom: var(--spacing-xl);
-  max-width: 1200px;
+  max-width: var(--container-width);
   margin: 0 auto var(--spacing-xl) auto;
   padding: 0 var(--spacing-lg);
 }
@@ -315,7 +338,6 @@ main {
   font-size: 1.1rem;
   color: var(--text-secondary);
   margin-bottom: var(--spacing-xl);
-  max-width: 500px;
   line-height: 1.7;
 }
 
@@ -324,7 +346,7 @@ main {
   gap: var(--spacing-md);
   flex-wrap: wrap;
   justify-content: flex-start;
-  max-width: 1200px;
+  max-width: var(--container-width);
   margin: 0 auto;
   padding: 0 var(--spacing-lg);
 }
@@ -348,7 +370,7 @@ main {
   display: flex;
   justify-content: center;
   gap: var(--spacing-md);
-  max-width: 1200px;
+  max-width: var(--container-width);
   margin: 0 auto;
   padding: 0 var(--spacing-lg);
 }
@@ -477,9 +499,10 @@ main {
 .blog-index .page-header {
   text-align: center;
   margin-bottom: var(--spacing-2xl);
-  padding: var(--spacing-xl) 0;
+  padding: var(--spacing-2xl) 0;
   background: linear-gradient(135deg, var(--primary-50), var(--bg-primary));
   border-radius: 12px;
+  max-width: var(--container-width);
 }
 
 .blog-index h1 {
@@ -491,7 +514,7 @@ main {
 .page-description {
   font-size: 1.1rem;
   color: var(--text-secondary);
-  max-width: 600px;
+  max-width: var(--container-width);
   margin: 0 auto;
   line-height: 1.6;
 }
@@ -556,57 +579,77 @@ main {
 .cv-header {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 40px;
-  margin-bottom: 50px;
-  padding-bottom: 30px;
-  border-bottom: 2px solid #e5e7eb;
+  gap: var(--spacing-2xl);
+  margin-bottom: var(--spacing-3xl);
+  padding-bottom: var(--spacing-xl);
+  border-bottom: 2px solid var(--border-light);
 }
 
 .cv-header h1 {
-  font-size: 2.5rem;
-  margin-bottom: 5px;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  margin-bottom: var(--spacing-xs);
+  color: var(--text-primary);
 }
 
 .profile-title {
-  color: #2563eb;
+  color: var(--primary-600);
   font-size: 1.3rem;
-  margin-bottom: 20px;
+  margin-bottom: var(--spacing-lg);
 }
 
 .contact-info {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--spacing-sm);
 }
 
 .contact-item {
   display: flex;
-  gap: 10px;
+  gap: var(--spacing-sm);
 }
 
 .contact-item .label {
   font-weight: 600;
   min-width: 80px;
+  color: var(--text-secondary);
+}
+
+.contact-item a {
+  color: var(--primary-600);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact-item a:hover {
+  color: var(--primary-700);
 }
 
 .cv-section {
-  margin-bottom: 50px;
+  margin-bottom: var(--spacing-3xl);
 }
 
 .cv-section h3 {
   font-size: 1.8rem;
-  margin-bottom: 30px;
-  color: #1f2937;
-  border-bottom: 2px solid #2563eb;
-  padding-bottom: 10px;
+  margin-bottom: var(--spacing-xl);
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--primary-600);
+  padding-bottom: var(--spacing-sm);
 }
 
 .experience-item,
 .education-item {
-  margin-bottom: 30px;
-  padding: 25px;
-  background: #f9fafb;
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background: var(--bg-secondary);
   border-radius: 8px;
+  border: 1px solid var(--border-light);
+  transition: all 0.2s ease;
+}
+
+.experience-item:hover,
+.education-item:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-200);
 }
 
 .job-header,
@@ -614,57 +657,58 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: start;
-  margin-bottom: 15px;
+  margin-bottom: var(--spacing-md);
 }
 
 .job-header h4,
 .edu-header h4 {
   font-size: 1.2rem;
-  color: #1f2937;
+  color: var(--text-primary);
 }
 
 .company,
 .institution {
-  color: #2563eb;
+  color: var(--primary-600);
   font-weight: 600;
 }
 
 .dates {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 0.9rem;
 }
 
 .achievements {
-  margin-top: 15px;
-  padding-left: 20px;
+  margin-top: var(--spacing-md);
+  padding-left: var(--spacing-lg);
 }
 
 /* Skills */
 .skills-container {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 40px;
+  gap: var(--spacing-2xl);
 }
 
 .skill-item {
-  margin-bottom: 15px;
+  margin-bottom: var(--spacing-md);
 }
 
 .skill-name {
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: var(--spacing-xs);
   font-weight: 600;
+  color: var(--text-primary);
 }
 
 .skill-bar {
-  background: #e5e7eb;
+  background: var(--border-light);
   height: 8px;
   border-radius: 4px;
   overflow: hidden;
 }
 
 .skill-progress {
-  background: #2563eb;
+  background: var(--primary-600);
   height: 100%;
   transition: width 0.3s ease;
 }
@@ -672,29 +716,37 @@ main {
 .soft-skills-list {
   list-style: none;
   display: grid;
-  gap: 10px;
+  gap: var(--spacing-sm);
 }
 
 .soft-skills-list li {
-  background: #f3f4f6;
-  padding: 10px 15px;
+  background: var(--primary-50);
+  color: var(--primary-800);
+  padding: var(--spacing-sm) var(--spacing-md);
   border-radius: 6px;
+  border: 1px solid var(--primary-200);
+  transition: all 0.2s ease;
+}
+
+.soft-skills-list li:hover {
+  background: var(--primary-100);
+  transform: translateY(-1px);
 }
 
 /* Footer */
 .main-footer {
-  background: #f9fafb;
-  border-top: 1px solid #e5e7eb;
-  padding: 40px 0;
-  margin-top: 80px;
+  background: var(--primary-800);
+  border-top: 1px solid var(--primary-900);
+  padding: var(--spacing-2xl) 0;
+  margin-top: auto;
   text-align: center;
 }
 
 .footer-container {
-  max-width: 1200px;
+  max-width: var(--container-width);
   margin: 0 auto;
-  padding: 0 20px;
-  color: #666;
+  padding: 0 var(--spacing-lg);
+  color: var(--primary-100);
 }
 
 /* Responsive */

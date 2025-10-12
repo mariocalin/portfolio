@@ -111,6 +111,9 @@ class NunjucksRenderer {
   setupGlobals() {
     // Current year for footer copyright
     this.env.addGlobal('currentYear', new Date().getFullYear());
+    
+    // Build timestamp for cache busting
+    this.env.addGlobal('buildTimestamp', Date.now());
 
     // Environment info
     this.env.addGlobal('isDevelopment', process.env.NODE_ENV !== 'production');

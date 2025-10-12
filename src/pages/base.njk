@@ -3,8 +3,10 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>{% block title %}My Portfolio{% endblock %}</title>
-        <link rel="stylesheet" href="/styles/styles.css">
+        <title>
+            {% block title %}My Portfolio{% endblock %}
+        </title>
+        <link rel="stylesheet" href="/styles/styles.css?v={{ buildTimestamp }}">
         <meta name="description" content="Personal web development portfolio">
     </head>
     <body>
@@ -12,9 +14,15 @@
             <div class="nav-container">
                 <a href="/" class="nav-logo">My Portfolio</a>
                 <ul class="nav-menu">
-                    <li><a href="/">Home</a></li>
-                    <li><a href="/blog">Blog</a></li>
-                    <li><a href="/curriculum">Resume</a></li>
+                    <li>
+                        <a href="/">Home</a>
+                    </li>
+                    <li>
+                        <a href="/blog">Blog</a>
+                    </li>
+                    <li>
+                        <a href="/curriculum">Resume</a>
+                    </li>
                 </ul>
             </div>
         </nav>
