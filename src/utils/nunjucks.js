@@ -86,24 +86,43 @@ class NunjucksRenderer {
                 .replace(/^-|-$/g, '');
         });
 
-        // Safe HTML filter (alias for built-in safe)
+                // HTML safe filter (alternative to |safe)
         this.env.addFilter('html', function(str) {
             return new nunjucks.runtime.SafeString(str);
+        });
+
+        // URL encoding filter
+        this.env.addFilter('url_encode', function(str) {
+            if (!str) return '';
+            return encodeURIComponent(str);
         });
     }
 
     /**
-     * Setup global variables and functions
+     * Setup global variables for Nunjucks templates
      */
     setupGlobals() {
-        // Current year
+        // Current year for footer copyright
         this.env.addGlobal('currentYear', new Date().getFullYear());
 
         // Environment info
         this.env.addGlobal('isDevelopment', process.env.NODE_ENV !== 'production');
         this.env.addGlobal('isProduction', process.env.NODE_ENV === 'production');
 
-        // Utility functions
+        // Site configuration
+        try {
+            const siteConfig = require('../../site.config.json');
+            this.env.addGlobal('site', siteConfig.site);
+        } catch (error) {
+            console.warn('Could not load site configuration, using defaults');
+            this.env.addGlobal('site', {
+                name: 'My Portfolio',
+                baseUrl: 'https://yourportfolio.com',
+                description: 'Personal portfolio and blog'
+            });
+        }
+
+        // Utility functions (continued from above)
         this.env.addGlobal('range', function(start, end) {
             const result = [];
             for (let i = start; i <= end; i++) {
@@ -129,8 +148,10 @@ class NunjucksRenderer {
                         month: 'short', 
                         day: 'numeric' 
                     });
-                default:
+                case 'iso':
                     return d.toISOString().split('T')[0];
+                default:
+                    return d.toLocaleDateString();
             }
         });
     }
