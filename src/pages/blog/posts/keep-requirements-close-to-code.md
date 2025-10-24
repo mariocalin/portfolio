@@ -8,8 +8,6 @@ tags:
   ['java', 'ddd', 'domain-driven-design', 'value-objects', 'clean-code', 'software-architecture']
 ---
 
-# Keep requirements close to your code
-
 ## Preface
 
 You are a software developer who has joined a new project about a library where you have been given a set of requirements that

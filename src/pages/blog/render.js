@@ -9,15 +9,47 @@ class BlogRenderer {
   }
 
   renderBlogIndex(posts) {
+    // Normalize tags for all posts to ensure they're arrays
+    const normalizedPosts = posts.map(post => ({
+      ...post,
+      tags: post.tags ? (Array.isArray(post.tags) ? post.tags : [post.tags]) : []
+    }));
+    
+    const allTags = this.extractAllTags(normalizedPosts);
+    
     return this.renderer.render('blog/index.njk', {
       title: 'Blog',
-      posts: posts,
+      currentPage: 'blog',
+      posts: normalizedPosts,
+      allTags: allTags,
     });
+  }
+
+  extractAllTags(posts) {
+    const tagCount = {};
+    
+    posts.forEach(post => {
+      if (post.tags) {
+        // Ensure tags is always an array
+        const tags = Array.isArray(post.tags) ? post.tags : [post.tags];
+        tags.forEach(tag => {
+          if (tag && tag.trim()) {
+            const cleanTag = tag.trim();
+            tagCount[cleanTag] = (tagCount[cleanTag] || 0) + 1;
+          }
+        });
+      }
+    });
+    
+    return Object.entries(tagCount)
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count); // Sort by count, most used first
   }
 
   renderBlogPost(post) {
     return this.renderer.render('blog/post.njk', {
       title: post.title,
+      currentPage: 'blog',
       post: post,
     });
   }

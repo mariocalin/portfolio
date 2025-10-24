@@ -1,4 +1,6 @@
 const { defaultRenderer } = require('../../utils/nunjucks');
+const fs = require('fs');
+const path = require('path');
 
 class HomeRenderer {
   constructor() {
@@ -9,6 +11,7 @@ class HomeRenderer {
   render() {
     return this.renderer.render('home/content.njk', {
       title: 'Home',
+      currentPage: 'home',
       profile: this.getProfileData(),
       featuredProjects: this.getFeaturedProjects(),
       recentPosts: this.getRecentPosts(),
@@ -16,50 +19,37 @@ class HomeRenderer {
   }
 
   getProfileData() {
-    return {
-      name: 'Mario Calín Sánchez',
-      title: 'Software Engineer',
-      bio: "I'm a passionate developer focused on creating innovative web solutions. I specialize in JavaScript, React, and Node.js, and enjoy tackling new technical challenges.",
-      avatar: '/assets/profile.jpg',
-      social: {
-        github: 'https://github.com/mariocalin',
-        linkedin: 'https://www.linkedin.com/in/mario-calin-sanchez/',
-        email: 'your@email.com',
-      },
-    };
+      const profilePath = path.join(__dirname, 'profile-data.json');
+      const profileData = fs.readFileSync(profilePath, 'utf8');
+      const parsedData = JSON.parse(profileData);
+      
+      return parsedData.profile;    
   }
 
   getFeaturedProjects() {
-    return [
-      {
-        title: 'Project 1',
-        description: 'A web application developed with React and Node.js',
-        technologies: ['React', 'Node.js', 'MongoDB'],
-        github: 'https://github.com/your-username/project1',
-        demo: 'https://project1-demo.com',
-        image: 'https://picsum.photos/400/200?random=1',
-      },
-      {
-        title: 'Project 2',
-        description: 'Management system developed with Vue.js',
-        technologies: ['Vue.js', 'Express', 'PostgreSQL'],
-        github: 'https://github.com/your-username/project2',
-        demo: 'https://project2-demo.com',
-        image: 'https://picsum.photos/400/200?random=2',
-      },
-    ];
+    try {
+      const projectsPath = path.join(__dirname, 'featured-projects.json');
+      const projectsData = fs.readFileSync(projectsPath, 'utf8');
+      const parsedData = JSON.parse(projectsData);
+      return parsedData.projects;
+    } catch (error) {
+      console.error('Error loading featured projects:', error);
+      // Fallback to empty array if JSON file is not found or invalid
+      return [];
+    }
   }
 
   getRecentPosts() {
-    // In a real implementation, this would read from the blog posts
-    return [
-      {
-        title: 'My first blog post',
-        excerpt: "Welcome to my personal blog where I'll share experiences...",
-        date: '2024-10-10',
-        slug: 'mi-primer-post',
-      },
-    ];
+    try {
+      const postsPath = path.join(__dirname, 'recent-posts.json');
+      const postsData = fs.readFileSync(postsPath, 'utf8');
+      const parsedData = JSON.parse(postsData);
+      return parsedData.recentPosts;
+    } catch (error) {
+      console.error('Error loading recent posts:', error);
+      // Fallback to empty array if JSON file is not found or invalid
+      return [];
+    }
   }
 }
 

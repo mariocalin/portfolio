@@ -37,23 +37,44 @@ function createDistIfNotExists() {
 }
 
 function copyStaticAssets() {
-  if (!fs.existsSync(path.join(distFolder, 'assets'))) {
-    fs.mkdirSync(path.join(distFolder, 'assets'), { recursive: true });
+  const sourceDir = path.join(__dirname, 'src', 'assets');
+  const targetDir = path.join(distFolder, 'assets');
+  
+  copyDirectoryRecursive(sourceDir, targetDir);
+}
+
+function copyDirectoryRecursive(source, target) {
+  // Create target directory if it doesn't exist
+  if (!fs.existsSync(target)) {
+    fs.mkdirSync(target, { recursive: true });
   }
 
-  fs.readdirSync('src/assets').forEach(file => {
-    fs.copyFileSync(`src/assets/${file}`, `${distFolder}/assets/${file}`);
+  // Read all items in source directory
+  const items = fs.readdirSync(source, { withFileTypes: true });
+
+  items.forEach(item => {
+    const sourcePath = path.join(source, item.name);
+    const targetPath = path.join(target, item.name);
+
+    if (item.isDirectory()) {
+      // If it's a directory, recursively copy it
+      copyDirectoryRecursive(sourcePath, targetPath);
+    } else {
+      // If it's a file, create target directory if needed and copy file
+      const targetDir = path.dirname(targetPath);
+      if (!fs.existsSync(targetDir)) {
+        fs.mkdirSync(targetDir, { recursive: true });
+      }
+      fs.copyFileSync(sourcePath, targetPath);
+    }
   });
 }
 
 function copyStyles() {
-  if (!fs.existsSync(path.join(distFolder, 'styles'))) {
-    fs.mkdirSync(path.join(distFolder, 'styles'), { recursive: true });
-  }
-
-  fs.readdirSync('src/styles').forEach(file => {
-    fs.copyFileSync(`src/styles/${file}`, `${distFolder}/styles/${file}`);
-  });
+  const sourceDir = path.join(__dirname, 'src', 'styles');
+  const targetDir = path.join(distFolder, 'styles');
+  
+  copyDirectoryRecursive(sourceDir, targetDir);
 }
 
 function generatePages() {

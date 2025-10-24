@@ -1,0 +1,38 @@
+{
+  "projects": [
+    {
+      "title": "INDIe",
+      "description": "An innovative authoring tool that facilitates the creation of accessible digital resources for learning. Led by UPCT, this platform enables educators to develop inclusive educational content and has been nominated for the VII Discapnet Awards for Accessible Technologies. Over 400 open educational resources are available in the INDIeOpen repository, with more than 61,000 visits since 2021.",
+      "role": "Full Stack Developer",
+      "technologies": ["Java", "Springboot", "MongoDB", "MySQL", "NodeJS", "Angular", "Azure"],
+      "links": [
+        {
+          "title": "Project description",
+          "url": "https://portalinvestigacion.upct.es/proyectos/550477/detalle"
+        },
+        {
+          "title": "Project website",
+          "url": "https://indieopen.upct.es/explore#title"
+        },
+        {
+          "title": "Public code",
+          "url": "https://github.com/cpcdupct?tab=repositories"
+        }
+      ],
+      "image": "/assets/projects/indie.jpg"
+    },
+    {
+      "title": "Banking Transactions Challenge",
+      "description": "Technical challenge for a banking sector client focused on transaction management and financial operations. Implements domain-driven design, comprehensive unit testing, and integration testing following industry best practices. Demonstrates clean architecture, SOLID principles, robust financial data handling, and secure transaction processing patterns.",
+      "role": "Backend Developer",
+      "technologies": ["Java", "Spring Boot", "JUnit", "Mockito", "Maven"],
+      "links": [
+        {
+          "title": "GitHub",
+          "url": "https://github.com/mariocalin/challenge"
+        }
+      ],
+      "image": "/assets/projects/banking-challenge.jpg"
+    }
+  ]
+}

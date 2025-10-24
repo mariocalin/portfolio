@@ -8,6 +8,7 @@ class CurriculumRenderer {
   render() {
     return this.renderer.render('curriculum/content.njk', {
       title: 'Resume',
+      currentPage: 'curriculum',
       profile: this.getProfileData(),
       experience: this.getExperienceData(),
       education: this.getEducationData(),
