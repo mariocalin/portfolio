@@ -23,6 +23,9 @@
     <meta property="twitter:url" content="{{ site.baseUrl }}/blog/{{ post.slug }}/">
     <meta property="twitter:title" content="{{ post.title }}">
     <meta property="twitter:description" content="{{ post.excerpt | truncate(160) }}">
+
+    <!-- Highlight.js CSS for syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css" integrity="sha512-0aPQyyeZrWj9sCA46UlmWgKOP0mUipLQ6OZXu8l4IcAmD2u31EPEy9VcIMvl7SoAaKe8bLXZhYoMaE/in+gcgA==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
 {% endblock %}
 
 {% block content %}
@@ -44,7 +47,7 @@
 
         <div class="container py-5">
             <div class="row justify-content-center">
-                <div class="col-lg-8 col-xl-7">
+                <div class="col-12">
                     <header class="mb-5">
                         <h1 class="display-5 fw-bold text-dark mb-4">{{ post.title }}</h1>
 
@@ -102,4 +105,13 @@
             </div>
         </div>
     </main>
+{% endblock %}
+
+{% block scripts %}
+    <!-- Highlight.js JavaScript for syntax highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+
+    <script>
+        hljs.highlightAll();
+    </script>
 {% endblock %}

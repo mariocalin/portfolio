@@ -1,26 +1,22 @@
 ---
 title: 'Keep your requirements close to the code'
 slug: 'keep-requirements-close-to-code'
-date: '2024-10-12'
-excerpt: 'Learn how to implement domain-driven design in Java using value objects to keep business requirements close to your code, improving maintainability and reducing cognitive complexity.'
+date: '2025-10-19'
+excerpt: 'An exploration of domain-driven design principles in Java, demonstrating how value objects can encapsulate business requirements directly within the code structure, enhancing maintainability and reducing cognitive complexity.'
 readingTime: '12'
 tags:
   ['java', 'ddd', 'domain-driven-design', 'value-objects', 'clean-code', 'software-architecture']
 ---
 
-## Preface
+## Introduction
 
-You are a software developer who has joined a new project about a library where you have been given a set of requirements that
-the project must comply. This project is a Java application that you need to code using the latest super Java technologies.
+In modern software development, the alignment between business requirements and code implementation remains a critical challenge. This article examines the application of domain-driven design principles in Java, specifically focusing on how value objects can be employed to maintain business requirements in close proximity to their implementation.
 
-## Diving in
+## Problem Statement
 
-We start by reading the requirements and trying to understand the concepts, functions, data...etc.
-Well, we are no strangers to concepts like book cover, ISBN or book name, but when you code, these concepts are not present from
-scratch. So, like we would do when we start a project, we create a new project, we create packages, we create classes... but this time
-we would like to focus on domain driven design.
+Consider a scenario where a software development team is tasked with implementing a library management system. The business domain contains well-established concepts such as ISBN numbers, book titles, and author names, each with specific validation rules and constraints. However, traditional object-oriented approaches often fail to capture these domain-specific requirements directly within the code structure.
 
-While coding in Java, we will create a record called `Book` where all the attributes will be placed, so that we can instantiate books easily.
+The conventional approach involves creating a simple data structure to represent a book entity:
 
 ```java
 public record Book(String ISBN, String name, String description, String authorName, String bookCover) { }
@@ -39,9 +35,9 @@ class BookTest {
 }
 ```
 
-This approach may seem simple and good. However, when we start thinking... Can we create a Book with incorrect parameters? It is definitely
-possible using only the `new Book(null, null, null, null, null)` constructor. Oh, the million dollar mistake. Easy solution, but
-not pretty (java stuff):
+While this implementation appears straightforward, it presents several critical issues. The primary concern is the lack of data validation, allowing the creation of invalid book instances through the constructor with null or malformed parameters. This represents a fundamental flaw in the design that can lead to runtime errors and data integrity issues.
+
+To address the null parameter vulnerability, a preliminary solution involves implementing null checks within the record constructor:
 
 ```java
 import java.util.Objects;
@@ -75,7 +71,7 @@ class BookTest {
 }
 ```
 
-With those `requireNonNull` we are safe because no null parameter can be injected into the constructor... Wait, are we completely safe?
+The implementation of null validation provides a basic level of protection against invalid constructor arguments. However, this approach addresses only a subset of potential validation issues. The system remains vulnerable to semantically incorrect but non-null parameters:
 
 ```java
 import java.util.Objects;
@@ -117,11 +113,11 @@ class BookTest {
 }
 ```
 
-Hold on... This `coolISBN` in `otherQuixoteBook` does not look like a valid ISBN for a book. We may need to add some sort of
-`validation` mechanism for the ISBN parameter. We might be safe from null parameters, but not from non-valid ISBN parameters.
+The example demonstrates a critical flaw: while the string "coolISBN" is not null, it does not constitute a valid ISBN according to international standards. This highlights the necessity for domain-specific validation beyond simple null checks.
 
-According to the domain of this problem, an **ISBN** is an International Standard Book Number. Now, in our requirements there is a
-description about an ISBN:
+## Domain Requirements Analysis
+
+The International Standard Book Number (ISBN) system defines specific formatting and validation rules that must be enforced at the application level. According to the business requirements:
 
 ```
 An ISBN consists of 13 digits (until December 2006 it had 10 digits), the first 3 digits are an EAN prefix and it is always 978 or 979.
@@ -130,7 +126,7 @@ publisher (or the self-publisher), the next 3 digits identify the book, and the 
 10) serves as a check to confirm that the string is correct.
 ```
 
-Okay, we _obviously_ need a **regex** for this ISBN thing.
+To implement proper ISBN validation, a regular expression pattern matching approach is required. The following implementation incorporates domain-specific validation rules:
 
 ```java
 import java.net.MalformedURLException;
@@ -186,9 +182,7 @@ class BookTest {
 }
 ```
 
-Well, NOW we are safe... but not quite. What about the cover of the book? Or the name, description or author's name? Or any other new
-field we would like to add? These are strings that have a specific format. According to the requirements we have the following information
-about these fields:
+While ISBN validation addresses one aspect of the domain requirements, additional fields require similar attention. Each string-based field possesses distinct validation rules that must be enforced to maintain data integrity. The business requirements specify the following constraints:
 
 ```
 - The name of the book must not be empty and must have a maximum length of 80 characters.
@@ -197,7 +191,7 @@ about these fields:
 - The book cover is a URL of an image.
 ```
 
-The first option that comes to my mind is adding these validations in the record construction.
+A straightforward approach involves incorporating all validation logic within the record constructor. This centralizes validation concerns but leads to increased complexity:
 
 ```java
 import java.net.MalformedURLException;
@@ -323,10 +317,7 @@ class BookTest {
 }
 ```
 
-This looks like a large class, but we are safe for now. However, the more I read the `Book` constructor the more I think we could add
-more information because we are always using `String` all over the place for the fields. If we had to interact with `Book` fields in a
-hypothetical `BookService` we would
-always interact with strings.
+While this implementation ensures data validation, it introduces several architectural concerns. The extensive use of generic String types throughout the system creates a lack of semantic meaning and type safety. When business logic interacts with these fields, developers must work with primitive strings rather than domain-specific types, as demonstrated in the following service class:
 
 ```java
 class MyFantasticBookService {
@@ -343,23 +334,21 @@ class MyFantasticBookService {
 }
 ```
 
-Wow, this looks tricky, doesn't it? We are using plain `String` to extract a specific piece of information about a field, in this case the
-ISBN. We could start refactoring and extracting this chain of alterations of the string to methods in this service or even in a separated
-class with static or methods in the `Book` class... but all these options make us separate the concept of domain in the code from its
-restrictions or characteristics according to the requirements. ISBN as a plain `String` has **no context around it** and that is something
-we want to avoid.
+This implementation demonstrates the cognitive burden imposed by primitive string manipulation. The extraction logic is complex, error-prone, and divorced from the domain concept it represents. While refactoring could relocate this logic to utility methods or separate classes, such approaches fundamentally separate domain concepts from their inherent business rules and characteristics. The use of generic String types eliminates semantic context, creating maintenance challenges and reducing code expressiveness.
 
-## Value objects to the rescue
+## Value Objects as Domain Abstractions
 
-Using value objects for this matter is an interesting choice. A value object is an immutable type that is distinguishable only by the
-state of its properties. What if the ISBN was a value object? We would benefit from:
+Value objects provide an architectural solution that addresses the limitations of primitive types while encapsulating domain-specific behavior. A value object represents an immutable type distinguished solely by its constituent properties, offering several architectural advantages:
 
-- Once it is created, it will never change its value. However, with String we have the same benefit.
-- The validation methods are exactly where they are supposed to be. Close to the concept definition, as a part of it, actually.
-- It is semantic. Whenever we see `ISBN` we automatically know what are we talking about.
-- We can provide semantic methods to interact with the value (remember country code?).
+**Immutability**: Once instantiated, the object's state remains constant, ensuring data consistency across application boundaries.
 
-Let's get on with it. First, we create the record `ISBN` by moving the validation stuff from `Book` to the `ISBN` construction.
+**Encapsulated Validation**: Domain-specific validation rules are colocated with the concept they govern, improving maintainability and reducing coupling.
+
+**Semantic Clarity**: Type-safe abstractions provide explicit domain meaning, enhancing code readability and reducing ambiguity.
+
+**Behavioral Enrichment**: Value objects can expose domain-specific operations, eliminating the need for external utility functions.
+
+The following implementation demonstrates the transformation of the ISBN field into a proper value object:
 
 ```java
 public record ISBN(String value) {
@@ -379,7 +368,7 @@ public record ISBN(String value) {
 }
 ```
 
-Then, we change the `ISBN` parameter type from the `Book` record.
+Subsequently, the Book record is modified to utilize the ISBN value object rather than a primitive string:
 
 ```java
 public record Book(ISBN isbn, String name, String description, String authorName, String bookCover) {
@@ -434,11 +423,9 @@ public record Book(ISBN isbn, String name, String description, String authorName
 }
 ```
 
-Do you understand the difference? We have reduced the cognitive complexity of the `Book` class and improved maintainability
-by delegating the responsibility of representing the ISBN to the corresponding record `ISBN` and forgetting completely about ensuring it
-is, in fact, a valid ISBN.
+This refactoring achieves several architectural improvements: the cognitive complexity of the Book class is significantly reduced, maintainability is enhanced through clear separation of concerns, and the responsibility for ISBN validation is appropriately delegated to the domain concept itself.
 
-It comes with a cheap price to pay when creating a book though, the ISBN needs to be created before the Book:
+The implementation requires a minor adjustment in object instantiation, as the ISBN value object must be explicitly created:
 
 ```java
 class BookTest {
@@ -463,7 +450,7 @@ class BookTest {
 }
 ```
 
-Now, let's remember the method from the previous hypothetical service `MyFantasticBookService`. The `getAllBooksWithCountryCodeFromSpain()` method took the plain `String` value and transformed it until the country code from the ISBN was extracted. What if we moved the extraction to a class method of `ISBN`? It seems reasonable because only the `ISBN` class has the value and knows "how to deal with it".
+The previously demonstrated service method that extracted country codes from ISBN strings can be significantly improved through value object encapsulation. By relocating the extraction logic to the ISBN class itself, we achieve better cohesion and eliminate external dependencies on internal string manipulation:
 
 ```java
 public record ISBN(String value) {
@@ -488,10 +475,9 @@ public record ISBN(String value) {
 }
 ```
 
-Wow, that's an improvement! We have transferred the knowledge from `Book` to `ISBN` improving readability and allowing `Book` to access
-to the same piece of information by using the `countryCode` method.
+This approach demonstrates significant architectural improvement through knowledge encapsulation. The domain-specific logic is transferred from external services to the appropriate value object, enhancing readability while providing a clean interface for accessing derived information.
 
-How would `MyFantasticBookService` look like?
+The refactored service method exhibits improved clarity and reduced complexity:
 
 ```java
 class MyFantasticBookService {
@@ -505,10 +491,9 @@ class MyFantasticBookService {
 }
 ```
 
-We have transformed a plain `String` with no context to a semantic type `ISBN` where we can add any method related to the `ISBN`, for
-example getting the EAN prefix, the publisher code or the control digit. It will depend on the domain needs.
+The transformation from primitive strings to semantic types enables the addition of domain-specific methods such as EAN prefix extraction, publisher code identification, and control digit validation. The extensibility of this approach allows for future enhancements based on evolving business requirements.
 
-We won't stop with this type only, will we? We want to do the same thing with the other fields so `Book` ends up looking like this:
+Applying the same principles to all domain concepts results in a fully encapsulated Book entity:
 
 ```java
 import java.util.Objects;
@@ -525,7 +510,7 @@ public record Book(ISBN isbn, BookName name, BookDescription description, Author
 }
 ```
 
-For that we would follow the same approach as we did with `ISBN`.
+The implementation of remaining value objects follows the established pattern, with each encapsulating its respective validation logic and domain behavior:
 
 ```java
 public record BookName(String value) {
@@ -589,7 +574,7 @@ public record BookCover(String value) {
 }
 ```
 
-And then, finally, we have a proper way to create a `Book` with requirements close to the code.
+The final implementation demonstrates a comprehensive approach to domain modeling where business requirements are directly encoded within the type system:
 
 ```java
 class BookTest {
@@ -611,7 +596,12 @@ class BookTest {
 
 ## Conclusion
 
-We started by using plain strings as values in `Book` with no context at all, with validation in the `Book` constructor and not
-providing any kind of method to interact with values. We transitioned from that into value objects with responsibility for each
-concrete value, improving readability and making the `Book` life easier. Also, we provide better developer experience by ensuring once
-the Book is created, it is meeting all **requirements**.
+This article has demonstrated the evolutionary progression from primitive string-based data structures to sophisticated domain-driven value objects. The initial approach, while functional, suffered from several architectural deficiencies: lack of semantic meaning, centralized validation logic, and poor encapsulation of domain behavior.
+
+Through the systematic application of value object patterns, we achieved significant improvements in code quality and maintainability. Each domain concept now encapsulates its validation rules and behavioral operations, creating a self-contained and semantically rich model. The resulting architecture ensures that business requirements are directly embedded within the code structure, reducing the likelihood of inconsistencies between domain specifications and implementation.
+
+The value object approach provides several key benefits: enhanced type safety through elimination of primitive obsession, improved code readability through semantic typing, better maintainability through encapsulated validation logic, and increased extensibility through domain-specific method exposure. Most importantly, this pattern ensures that once an object is successfully instantiated, it is guaranteed to satisfy all business requirements, providing strong compile-time guarantees about data integrity.
+
+---
+
+*This article was developed using generative AI under human supervision and guidance. The ideas, structure, and experiences shared reflect real-world development challenges, enhanced through AI-assisted writing to ensure clarity and comprehensiveness.*

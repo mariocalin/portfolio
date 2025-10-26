@@ -1,0 +1,241 @@
+{
+  "profile": {
+    "name": "Mario Calín Sánchez",
+    "title": "Backend Engineer & Fullstack Developer",
+    "email": "mariocalmsc@protonmail.com",
+    "location": "Murcia, Spain",
+    "linkedin": "https://www.linkedin.com/in/mario-calin-sanchez/",
+    "github": "https://github.com/mariocalin",
+    "summary": "Experienced software engineer with 9+ years developing scalable enterprise solutions across diverse industries including retail, education, and ecommerce. Proven track record in leading technical implementations using Java, Golang, and modern web technologies. Strong expertise in microservices architecture, event-driven systems, and agile methodologies. Demonstrated ability to deliver high-quality software solutions while mentoring teams and driving best practices. Committed to continuous learning and staying current with emerging technologies to provide maximum value to organizations."
+  },
+  "experience": [
+    {
+      "company": "Accenture Song",
+      "position": "Software Engineer",
+      "startDate": "April 2024",
+      "endDate": "Currently",
+      "description": "Backend software engineer specializing in Golang-based technologies for scalable ecommerce solutions.",
+      "achievements": [
+        "Developed scalable solutions for ecommerce systems using Event-Driven Architectures (EDAs)",
+        "Implemented microservices architecture using Golang",
+        "Applied Mindcurv's best practices in software development",
+        "Utilized agile methodologies with CI/CD processes for continuous delivery"
+      ]
+    },
+    {
+      "company": "Autentia Real Business Solutions",
+      "position": "Software Engineer",
+      "startDate": "April 2022",
+      "endDate": "April 2024",
+      "description": "Backend software engineer for large retail sector companies, focusing on scalable and distributed architectures.",
+      "achievements": [
+        "Defined and developed applications with contract-based web services (OpenAPI and AsyncAPI)",
+        "Implemented solutions using Java latest versions with relational and non-relational databases",
+        "Designed scalable architectures: microservices, event-based architectures, and modularization",
+        "Applied best practices: SOLID principles, TDD, ATDD, and agile methodologies with CI/CD"
+      ]
+    },
+    {
+      "company": "Bidea Avant SL",
+      "position": "Software Engineer",
+      "startDate": "September 2021",
+      "endDate": "March 2022",
+      "description": "Full-stack Node.js developer creating web services and applications with modern technologies.",
+      "achievements": [
+        "Developed web services using ExpressJS and TypeScript",
+        "Built web applications with Angular 11 and database integration",
+        "Implemented contract-based web services following OpenAPI specifications",
+        "Applied agile methodologies, CI/CD processes, and best practices (SOLID, TDD)"
+      ]
+    },
+    {
+      "company": "Digital Content Production Center - University of Cartagena",
+      "position": "Software Engineer",
+      "startDate": "December 2018",
+      "endDate": "September 2021",
+      "description": "Development team member for the INDIE project (2018-1-ES01-KA201-050924), an open source educational platform for the European Union.",
+      "achievements": [
+        "Developed Java 11 microservices platform using SpringCloud with Azure",
+        "Created web applications with ExpressJS and Angular 11",
+        "Built digital content creation and sharing platform for educational communities",
+        "Applied SOLID principles and agile methodologies with CI/CD processes"
+      ]
+    },
+    {
+      "company": "Faculty of Computer Science - University of Murcia",
+      "position": "Research Staff",
+      "startDate": "October 2017",
+      "endDate": "November 2018",
+      "description": "Research team member for the GINSENG project (TIN2015-70259-C2-2-R) focused on sustainability criteria in software systems.",
+      "achievements": [
+        "Conducted research on Green Software Systems and Engineering methodologies",
+        "Assessed company involvement with sustainability criteria in software development",
+        "Developed web services and applications using Java 8 and JAX-RS 1.19",
+        "Worked with relational databases and applied software engineering best practices"
+      ]
+    },
+    {
+      "company": "Smartway Studio SL",
+      "position": "Software Engineer",
+      "startDate": "June 2015",
+      "endDate": "July 2017",
+      "description": "Full-stack developer specializing in web and cross-platform mobile application development.",
+      "achievements": [
+        "Developed C# web projects using .NET Framework and Entity Framework",
+        "Created cross-platform mobile applications with Ionic Framework and Angular",
+        "Built mobile solutions using Appcelerator Titanium",
+        "Managed CMS content and provided comprehensive full-stack development services"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Murcia",
+      "degree": "Master's Degree in New Technologies in Computer Science",
+      "startDate": "2017",
+      "endDate": "2018",
+      "description": "Advanced specialization in emerging computer science technologies with exceptional academic performance. Overall grade: 9.78/10."
+    },
+    {
+      "institution": "University of Murcia",
+      "degree": "Degree in Computer Science in Software Engineering",
+      "startDate": "2009",
+      "endDate": "2016",
+      "description": "Comprehensive education in software engineering principles, methodologies, and technologies. Overall grade: 7.4/10."
+    }
+  ],
+  "achievements": [
+    {
+      "year": "2021",
+      "items": [
+        {
+          "type": "award",
+          "title": "Learning Impact Award Finalist",
+          "description": "INDIeOpen \"An Online Content Creation Platform\" recognized as Learning Impact Award finalist.",
+          "organization": "Learning Impact Awards",
+          "context": "Professional Experience - INDIE Project at University of Cartagena",
+          "relatedTo": "Digital Content Production Center - University of Cartagena"
+        }
+      ]
+    },
+    {
+      "year": "2020",
+      "items": [
+        {
+          "type": "publication",
+          "title": "Software vulnerabilities overview: A descriptive study",
+          "description": "Scientific paper published in Tsinghua Science and Technology (Vol:25, Ed:2, April 2020).",
+          "organization": "Tsinghua Science and Technology",
+          "doi": "10.26599/TST.2019.9010003",
+          "context": "Research Work & Master's Studies",
+          "relatedTo": "Master's Degree in New Technologies + Research at University of Murcia"
+        }
+      ]
+    },
+    {
+      "year": "2018",
+      "items": [
+        {
+          "type": "publication",
+          "title": "Contenidos para la competencia de sostenibilidad en un currículo de Ingeniería del Software",
+          "description": "Scientific paper presented at Congreso Internacional de Innovación Docente (CIID '18). Authors: Mario Calín Sánchez, Joaquín Nicolás Ros, José Luis Fernández Alemán, Ambrosio Toval Álvarez.",
+          "organization": "CIID '18",
+          "details": "ISBN 978-84-09-05866-2, pages 389-400",
+          "context": "Research Work & Master's Studies",
+          "relatedTo": "Master's Degree in New Technologies + Research at University of Murcia"
+        },
+        {
+          "type": "thesis",
+          "title": "Definition of an agile requirements reuse method based on SIREN",
+          "description": "Master's thesis with exceptional grade of 9.9/10.",
+          "organization": "University of Murcia",
+          "grade": "9.9/10",
+          "context": "Master's Degree Completion",
+          "relatedTo": "Master's Degree in New Technologies in Computer Science"
+        }
+      ]
+    },
+    {
+      "year": "2017",
+      "items": [
+        {
+          "type": "publication",
+          "title": "Aplicaciones móviles para el cuidado, actividad física y salud del perro",
+          "description": "Magazine article published in Revista Consulta de Difusión Veterinaria. Authors: Mario Calín, Ángel Toval, José Luis Fernández-Alemán, Ambrosio Toval.",
+          "organization": "Revista Consulta de Difusión Veterinaria",
+          "details": "ISSN 11350598, No239 pp.43-48, April 2017",
+          "context": "Bachelor's Degree Studies",
+          "relatedTo": "Degree in Computer Science in Software Engineering"
+        }
+      ]
+    },
+    {
+      "year": "2016",
+      "items": [
+        {
+          "type": "thesis",
+          "title": "Multi-platform mobile application for pet care",
+          "description": "Degree thesis with excellent grade of 9.5/10.",
+          "organization": "University of Murcia",
+          "grade": "9.5/10",
+          "context": "Bachelor's Degree Completion",
+          "relatedTo": "Degree in Computer Science in Software Engineering"
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "technical": {
+      "languages": [
+        { "name": "Java", "level": 90 },
+        { "name": "TypeScript", "level": 88 },
+        { "name": "Golang", "level": 85 },
+        { "name": "JavaScript", "level": 85 },
+        { "name": "C#", "level": 75 }
+      ],
+      "frameworks": [
+        { "name": "Spring Boot", "level": 88 },
+        { "name": "Node.js & Express", "level": 85 },
+        { "name": "Angular", "level": 80 },
+        { "name": ".NET Framework", "level": 75 }
+      ],
+      "databases": [
+        { "name": "Apache Kafka", "level": 88 },
+        { "name": "Relational Databases (MySQL, PostgreSQL)", "level": 85 },
+        { "name": "NoSQL Databases (MongoDB, Redis)", "level": 80 }
+      ],
+      "architecture": [
+        { "name": "Microservices Architecture", "level": 92 },
+        { "name": "SOLID Principles", "level": 92 },
+        { "name": "Event-Driven Architecture", "level": 90 },
+        { "name": "Domain-Driven Design", "level": 85 }
+      ],
+      "devops": [
+        { "name": "Git & Version Control", "level": 90 },
+        { "name": "CI/CD Pipelines", "level": 85 },
+        { "name": "Azure Cloud", "level": 78 },
+        { "name": "OpenShift", "level": 75 }
+      ],
+      "methodologies": [
+        { "name": "Agile Methodologies", "level": 90 },
+        { "name": "TDD & ATDD", "level": 88 },
+        { "name": "Code Review & Best Practices", "level": 88 },
+        { "name": "OpenAPI & AsyncAPI", "level": 85 }
+      ]
+    },
+    "soft": [
+      "Research & Scientific Writing",
+      "Problem Solving & Analysis",
+      "Technical Leadership",
+      "Cross-functional Collaboration", 
+      "Agile Methodologies",
+      "Continuous Learning",
+      "Project Management",
+      "Requirements Engineering",
+      "Code Review & Mentoring",
+      "Technical Communication",
+      "Adaptability & Innovation",
+      "Quality Assurance Mindset"
+    ]
+  }
+}

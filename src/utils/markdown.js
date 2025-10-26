@@ -190,7 +190,7 @@ function loadMarkdownPost(filePath) {
 function loadAllMarkdownPosts(postsDir) {
   try {
     const files = fs.readdirSync(postsDir);
-    const markdownFiles = files.filter(file => file.endsWith('.md'));
+    const markdownFiles = files.filter(file => file.endsWith('.md') && !file.startsWith('draft'));
 
     const posts = markdownFiles
       .map(file => loadMarkdownPost(path.join(postsDir, file)))

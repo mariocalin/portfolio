@@ -2,11 +2,11 @@
   "site": {
     "name": "Mario's Portfolio",
     "description": "Personal portfolio and blog",
-    "baseUrl": "https://yourportfolio.com",
+    "baseUrl": "https://mariocalin.github.io",
     "language": "en",
     "author": {
       "name": "Mario",
-      "email": "your-email@example.com"
+      "email": "mariocalmsc@protonmail.com"
     }
   },
   "sitemap": {

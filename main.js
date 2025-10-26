@@ -41,6 +41,10 @@ function copyStaticAssets() {
   const targetDir = path.join(distFolder, 'assets');
   
   copyDirectoryRecursive(sourceDir, targetDir);
+
+  const faviconSource = path.join(__dirname, 'src', 'favicon.ico');
+  const faviconTarget = path.join(distFolder, 'favicon.ico');
+  fs.copyFileSync(faviconSource, faviconTarget);
 }
 
 function copyDirectoryRecursive(source, target) {

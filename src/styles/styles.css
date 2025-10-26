@@ -129,10 +129,60 @@ main {
   box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12) !important;
 }
 
-/* Contact info styling in header */
+/* Contact info click animations */
+.cv-header .contact-info a {
+  transition: all 0.3s ease-in-out;
+  border-radius: 0.375rem;
+  padding: 0.2rem 0.4rem;
+  margin: -0.2rem -0.4rem;
+  position: relative;
+  display: inline-block;
+}
+
 .cv-header .contact-info a:hover {
+  background-color: var(--bs-primary-bg-subtle);
+  color: var(--bs-primary) !important;
+  text-decoration: none !important;
+  transform: scale(1.02);
+}
+
+.cv-header .contact-info a:active {
+  background-color: var(--bs-primary);
   color: white !important;
-  text-decoration: underline !important;
+  transform: scale(0.98);
+  box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+}
+
+/* Click ripple effect */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.cv-header .contact-info a::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(13, 110, 253, 0.3);
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.cv-header .contact-info a:active::before {
+  width: 20px;
+  height: 20px;
+  animation: ripple 0.6s ease-out;
 }
 
 /* Skills section enhancements */
@@ -242,23 +292,45 @@ main {
 }
 
 .post-content pre {
-  background-color: #1f2937;
-  color: #f9fafb;
+  background-color: #f6f8fa !important;
   padding: 1.5rem;
-  border-radius: 0.5rem;
+  border-radius: 8px;
   overflow-x: auto;
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Source Code Pro', monospace;
   font-size: 0.875rem;
-  line-height: 1.5;
-  margin: 1.5rem 0;
+  line-height: 1.6;
+  margin: 2rem 0;
+  border: 1px solid #d1d9e0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .post-content pre code {
-  background: none;
+  background: none !important;
   color: inherit;
   padding: 0;
   border-radius: 0;
   font-size: inherit;
+  white-space: pre;
+}
+
+/* Enhance code block appearance */
+.post-content pre {
+  position: relative;
+}
+
+/* Add language label for code blocks */
+.post-content pre[class*="language-"]::before {
+  content: attr(class);
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  background: rgba(0, 0, 0, 0.05);
+  color: #656d76;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .post-content blockquote {
@@ -356,4 +428,80 @@ main {
   font-size: 1.25rem;
   font-weight: 500;
   color: #1f2937;
+}
+
+/* =================================
+   CODE SYNTAX HIGHLIGHTING ENHANCEMENTS
+================================= */
+
+/* Override Highlight.js theme customizations */
+.hljs {
+  background: #f6f8fa !important;
+  color: #24292f !important;
+}
+
+/* Responsive code blocks */
+@media (max-width: 768px) {
+  .post-content pre {
+    margin-left: -1rem;
+    margin-right: -1rem;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+  
+  .post-content pre code {
+    font-size: 0.8rem;
+  }
+}
+
+/* Copy button for code blocks (optional enhancement) */
+.post-content pre {
+  position: relative;
+}
+
+.copy-code-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: rgba(0, 0, 0, 0.05);
+  color: #656d76;
+  border: none;
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.post-content pre:hover .copy-code-btn {
+  opacity: 1;
+}
+
+.copy-code-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: #24292f;
+}
+
+/* =================================
+   MOBILE NAVIGATION ENHANCEMENTS
+================================= */
+
+/* Current page indicator for mobile */
+.navbar-text.d-lg-none {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Ensure proper spacing on mobile navbar */
+@media (max-width: 991.98px) {
+  .navbar-brand {
+    flex-grow: 1;
+  }
+  
+  .navbar-text.d-lg-none {
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
 }

@@ -25,7 +25,7 @@
       "title": "Banking Transactions Challenge",
       "description": "Technical challenge for a banking sector client focused on transaction management and financial operations. Implements domain-driven design, comprehensive unit testing, and integration testing following industry best practices. Demonstrates clean architecture, SOLID principles, robust financial data handling, and secure transaction processing patterns.",
       "role": "Backend Developer",
-      "technologies": ["Java", "Spring Boot", "JUnit", "Mockito", "Maven"],
+      "technologies": ["Java", "Spring Boot", "JUnit", "Mockito", "Maven", "OpenAPI", "H2 Database"],
       "links": [
         {
           "title": "GitHub",
@@ -33,6 +33,23 @@
         }
       ],
       "image": "/assets/projects/banking-challenge.jpg"
+    },
+    {
+      "title": "Personal Portfolio & Resume",
+      "description": "Modern, responsive portfolio website. This project showcases AI-guided development practices, combining human expertise with AI assistance to create a professional web presence. Features include automated content management, interactive design elements, and optimized user experience for both desktop and mobile devices.",
+      "role": "Full Stack Developer (AI-Guided Development)",
+      "technologies": ["Node.js", "Nunjucks", "Bootstrap 5", "JavaScript", "CSS3", "JSON", "Markdown", "AI Tools"],
+      "links": [
+        {
+          "title": "GitHub Repository",
+          "url": "https://github.com/mariocalin/portfolio"
+        },
+        {
+          "title": "Live Website",
+          "url": "https://mariocalin.github.io"
+        }
+      ],
+      "image": "/assets/projects/portfolio.png"
     }
   ]
 }
