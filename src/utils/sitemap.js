@@ -113,8 +113,9 @@ class SitemapGenerator {
  * @param {Array} posts - Array of blog posts
  * @param {string} outputPath - Where to save the sitemap
  * @param {Object} config - Site configuration (optional)
+ * @param {Array} thoughts - Array of thoughts (optional)
  */
-function generatePortfolioSitemap(baseUrl, posts = [], outputPath, config = null) {
+function generatePortfolioSitemap(baseUrl, posts = [], outputPath, config = null, thoughts = []) {
   const sitemap = new SitemapGenerator(baseUrl);
 
   // Load config or use defaults
@@ -123,13 +124,17 @@ function generatePortfolioSitemap(baseUrl, posts = [], outputPath, config = null
       home: 'weekly',
       blog: 'daily',
       curriculum: 'monthly',
+      thoughts: 'weekly',
       posts: 'monthly',
+      thought: 'yearly',
     },
     priority: {
       home: '1.0',
       blog: '0.8',
       curriculum: '0.8',
+      thoughts: '0.7',
       posts: '0.7',
+      thought: '0.5',
     },
   };
 
@@ -156,6 +161,12 @@ function generatePortfolioSitemap(baseUrl, posts = [], outputPath, config = null
     priority: sitemapConfig.priority.curriculum,
   });
 
+  sitemap.addUrl({
+    loc: '/thoughts/',
+    changefreq: sitemapConfig.changefreq.thoughts,
+    priority: sitemapConfig.priority.thoughts,
+  });
+
   // Add blog posts
   posts.forEach(post => {
     sitemap.addUrl({
@@ -163,6 +174,16 @@ function generatePortfolioSitemap(baseUrl, posts = [], outputPath, config = null
       lastmod: post.date,
       changefreq: sitemapConfig.changefreq.posts,
       priority: sitemapConfig.priority.posts,
+    });
+  });
+
+  // Add individual thoughts
+  thoughts.forEach(thought => {
+    sitemap.addUrl({
+      loc: `/thoughts/${thought.id}/`,
+      lastmod: thought.date,
+      changefreq: sitemapConfig.changefreq.thought,
+      priority: sitemapConfig.priority.thought,
     });
   });
 

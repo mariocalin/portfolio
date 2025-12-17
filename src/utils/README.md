@@ -80,8 +80,6 @@ Renders HTML without escaping:
 ### Automatic globals
 
 - `currentYear`: Current year (e.g., 2024)
-- `isDevelopment`: true if NODE_ENV !== 'production'
-- `isProduction`: true if NODE_ENV === 'production'
 
 ### Global functions
 

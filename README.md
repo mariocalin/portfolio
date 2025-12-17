@@ -160,7 +160,6 @@ The Nunjucks utility provides several custom filters and global variables:
 **Globals:**
 
 - `currentYear`: Automatically updated current year
-- `isDevelopment`/`isProduction`: Environment detection
 
 **Example usage:**
 

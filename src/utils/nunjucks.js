@@ -115,24 +115,12 @@ class NunjucksRenderer {
     // Build timestamp for cache busting
     this.env.addGlobal('buildTimestamp', Date.now());
 
-    // Environment info
-    this.env.addGlobal('isDevelopment', process.env.NODE_ENV !== 'production');
-    this.env.addGlobal('isProduction', process.env.NODE_ENV === 'production');
 
     // Site configuration
-    try {
-      const siteConfig = require('../../site.config.json');
-      this.env.addGlobal('site', siteConfig.site);
-    } catch {
-      console.warn('Could not load site configuration, using defaults');
-      this.env.addGlobal('site', {
-        name: 'My Portfolio',
-        baseUrl: 'https://yourportfolio.com',
-        description: 'Personal portfolio and blog',
-      });
-    }
+    const siteConfig = require('../../site.config.json');
+    this.env.addGlobal('site', siteConfig.site);
 
-    // Utility functions (continued from above)
+    // Utility functions
     this.env.addGlobal('range', function (start, end) {
       const result = [];
       for (let i = start; i <= end; i++) {

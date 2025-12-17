@@ -26,6 +26,8 @@
                         <i class="fas fa-home me-1"></i>Home
           {% elif currentPage == 'blog' %}
                         <i class="fas fa-blog me-1"></i>Blog
+          {% elif currentPage == 'thoughts' %}
+                        <i class="fas fa-lightbulb me-1"></i>Quick Thoughts
           {% elif currentPage == 'curriculum' %}
                         <i class="fas fa-file-alt me-1"></i>Resume
           {% else %}
@@ -45,6 +47,9 @@
                             <a class="nav-link fw-medium {{ 'active' if currentPage == 'blog' else '' }}" href="/blog">Blog</a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link fw-medium {{ 'active' if currentPage == 'thoughts' else '' }}" href="/thoughts">Quick Thoughts</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link fw-medium {{ 'active' if currentPage == 'curriculum' else '' }}" href="/curriculum">Resume</a>
                         </li>
                     </ul>
@@ -59,7 +64,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-12 text-center">
-                        <p class="mb-0">© 2024 Mario Calín. Hecho con <i class="fas fa-heart text-danger"></i>
+                        <p class="mb-0">© 2024 Mario Calín. Made with <i class="fas fa-heart text-danger"></i> and AI.
                         </p>
                     </div>
                 </div>
