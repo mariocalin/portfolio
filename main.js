@@ -39,7 +39,7 @@ function createDistIfNotExists() {
 function copyStaticAssets() {
   const sourceDir = path.join(__dirname, 'src', 'assets');
   const targetDir = path.join(distFolder, 'assets');
-  
+
   copyDirectoryRecursive(sourceDir, targetDir);
 
   const faviconSource = path.join(__dirname, 'src', 'favicon.ico');
@@ -77,7 +77,7 @@ function copyDirectoryRecursive(source, target) {
 function copyStyles() {
   const sourceDir = path.join(__dirname, 'src', 'styles');
   const targetDir = path.join(distFolder, 'styles');
-  
+
   copyDirectoryRecursive(sourceDir, targetDir);
 }
 
@@ -85,7 +85,6 @@ function generatePages() {
   const HomeRenderer = require('./src/pages/home/render');
   const BlogRenderer = require('./src/pages/blog/render');
   const CurriculumRenderer = require('./src/pages/curriculum/render');
-  const ThoughtsRenderer = require('./src/pages/thoughts/render');
 
   // Generate home page
   console.log('🏠 Generating home page...');
@@ -129,50 +128,19 @@ function generatePages() {
     fs.mkdirSync(curriculumDir, { recursive: true });
   }
   fs.writeFileSync(path.join(curriculumDir, 'index.html'), curriculumHtml);
-
-  // Generate thoughts pages
-  console.log('💭 Generating thoughts pages...');
-  const thoughtsRenderer = new ThoughtsRenderer();
-  
-  // Create thoughts directory
-  const thoughtsDir = path.join(distFolder, 'thoughts');
-  if (!fs.existsSync(thoughtsDir)) {
-    fs.mkdirSync(thoughtsDir, { recursive: true });
-  }
-
-  // Generate thoughts index page
-  const thoughtsIndexHtml = thoughtsRenderer.renderThoughtsIndex();
-  fs.writeFileSync(path.join(thoughtsDir, 'index.html'), thoughtsIndexHtml);
-
-  // Generate individual thought pages
-  const allThoughts = thoughtsRenderer.getAllThoughts();
-  allThoughts.forEach(thought => {
-    const thoughtHtml = thoughtsRenderer.renderSingleThought(thought.id);
-    
-    const thoughtDir = path.join(thoughtsDir, thought.id);
-    if (!fs.existsSync(thoughtDir)) {
-      fs.mkdirSync(thoughtDir, { recursive: true });
-    }
-    fs.writeFileSync(path.join(thoughtDir, 'index.html'), thoughtHtml);
-  });
 }
 
 function generateSitemap() {
   const { loadAllMarkdownPosts } = require('./src/utils/markdown');
-  const ThoughtsRenderer = require('./src/pages/thoughts/render');
   const config = require('./site.config.json');
 
   // Load all posts to include them in sitemap
   const postsDir = path.join(__dirname, 'src', 'pages', 'blog', 'posts');
   const posts = loadAllMarkdownPosts(postsDir);
 
-  // Load thoughts data using the renderer
-  const thoughtsRenderer = new ThoughtsRenderer();
-  const thoughts = thoughtsRenderer.getAllThoughts();
-
   // Generate sitemap using config
   const sitemapPath = path.join(distFolder, 'sitemap.xml');
-  generatePortfolioSitemap(config.site.baseUrl, posts, sitemapPath, config, thoughts);
+  generatePortfolioSitemap(config.site.baseUrl, posts, sitemapPath, config);
 }
 
 main();
