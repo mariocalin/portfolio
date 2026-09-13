@@ -1,8 +1,10 @@
 {% extends "../base.njk" %}
-
-{% block title %}{{ title }} - {{ profile.name }}
+{% block title %}
+    {{ title }} - {{ profile.name }}
 {% endblock %}
-
+{% block structuredData %}
+    <script type="application/ld+json">{{ jsonLd | safe }}</script>
+{% endblock %}
 {% block content %}
     <main class="curriculum">
         <header class="cv-header py-5" style="background: linear-gradient(135deg, #f0f7ff 0%, #f8fafc 50%, #f0f7ff 100%);">
@@ -39,7 +41,6 @@
                 </div>
             </div>
         </header>
-
         <section class="cv-section experience py-5">
             <div class="container">
                 <div class="row justify-content-center">
@@ -75,7 +76,9 @@
                                                 <div class="col-lg-4 text-lg-end">
                                                     <span class="badge bg-primary-subtle text-primary fs-6 px-3 py-2">
                                                         <i class="fas fa-calendar-alt me-2"></i>
-                                                        {{ job.startDate }} - {{ job.endDate }}
+                                                        <time datetime="{{ job.startDate }}">{{ job.startDate }}</time>
+                                                        -
+                                                        <time datetime="{{ job.endDate }}">{{ job.endDate }}</time>
                                                     </span>
                                                 </div>
                                             </div>
@@ -88,7 +91,6 @@
                 </div>
             </div>
         </section>
-
         <section class="cv-section education py-5 bg-light">
             <div class="container">
                 <div class="row justify-content-center">
@@ -110,7 +112,9 @@
                                             <div class="mb-3">
                                                 <span class="badge bg-secondary-subtle text-secondary">
                                                     <i class="fas fa-calendar-alt me-1"></i>
-                                                    {{ edu.startDate }} - {{ edu.endDate }}
+                                                    <time datetime="{{ edu.startDate }}">{{ edu.startDate }}</time>
+                                                    -
+                                                    <time datetime="{{ edu.endDate }}">{{ edu.endDate }}</time>
                                                 </span>
                                             </div>
                                             <p class="card-text text-muted">{{ edu.description }}</p>
@@ -123,7 +127,6 @@
                 </div>
             </div>
         </section>
-
         <section class="cv-section achievements py-5 bg-light">
             <div class="container">
                 <div class="row justify-content-center">
@@ -212,7 +215,6 @@
                 </div>
             </div>
         </section>
-
         <section class="cv-section skills py-5">
             <div class="container">
                 <div class="row justify-content-center">
@@ -221,7 +223,6 @@
                             <i class="fas fa-cogs text-primary me-3"></i>
                             Skills & Expertise
                         </h3>
-
                         <div class="row g-4">
                             <div class="col-lg-8">
                                 <div class="card border-0 shadow-sm h-100">
@@ -249,6 +250,8 @@
                                                                 <i class="fas fa-cloud me-2"></i>DevOps & Cloud
                                                             {% elif category == 'methodologies' %}
                                                                 <i class="fas fa-tasks me-2"></i>Methodologies & Practices
+                                                            {% elif category == 'artificialIntelligence' %}
+                                                                <i class="fas fa-brain me-2"></i>Artificial Intelligence
                                                             {% endif %}
                                                         </h6>
                                                         {% for skill in categorySkills %}
@@ -258,12 +261,7 @@
                                                                     <span class="badge bg-primary-subtle text-primary small">{{ skill.level }}%</span>
                                                                 </div>
                                                                 <div class="progress" style="height: 6px;">
-                                                                    <div class="progress-bar bg-primary" 
-                                                                         role="progressbar" 
-                                                                         style="width: {{ skill.level }}%" 
-                                                                         aria-valuenow="{{ skill.level }}" 
-                                                                         aria-valuemin="0" 
-                                                                         aria-valuemax="100"></div>
+                                                                    <div class="progress-bar bg-primary" role="progressbar" style="width: {{ skill.level }}%" aria-valuenow="{{ skill.level }}" aria-valuemin="0" aria-valuemax="100"></div>
                                                                 </div>
                                                             </div>
                                                         {% endfor %}
@@ -274,7 +272,6 @@
                                     </div>
                                 </div>
                             </div>
-
                             <div class="col-lg-4">
                                 <div class="card border-0 shadow-sm h-100">
                                     <div class="card-header bg-success text-white">

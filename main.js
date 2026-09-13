@@ -45,6 +45,10 @@ function copyStaticAssets() {
   const faviconSource = path.join(__dirname, 'src', 'favicon.ico');
   const faviconTarget = path.join(distFolder, 'favicon.ico');
   fs.copyFileSync(faviconSource, faviconTarget);
+
+  // robots.txt and llms.txt guide search/AI crawlers to the resume page
+  fs.copyFileSync(path.join(__dirname, 'src', 'robots.txt'), path.join(distFolder, 'robots.txt'));
+  fs.copyFileSync(path.join(__dirname, 'src', 'llms.txt'), path.join(distFolder, 'llms.txt'));
 }
 
 function copyDirectoryRecursive(source, target) {

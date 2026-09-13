@@ -19,7 +19,8 @@
         "Developed scalable solutions for ecommerce systems using Event-Driven Architectures (EDAs)",
         "Implemented microservices architecture using Golang",
         "Applied Mindcurv's best practices in software development",
-        "Utilized agile methodologies with CI/CD processes for continuous delivery"
+        "Utilized agile methodologies with CI/CD processes for continuous delivery",
+        "Applied generative AI techniques to enhance software development processes"
       ]
     },
     {
@@ -187,47 +188,129 @@
   "skills": {
     "technical": {
       "languages": [
-        { "name": "Java", "level": 90 },
-        { "name": "TypeScript", "level": 88 },
-        { "name": "Golang", "level": 85 },
-        { "name": "JavaScript", "level": 85 },
-        { "name": "C#", "level": 75 }
+        {
+          "name": "Java",
+          "level": 90
+        },
+        {
+          "name": "Golang",
+          "level": 90
+        },
+        {
+          "name": "TypeScript",
+          "level": 88
+        },
+        {
+          "name": "JavaScript",
+          "level": 85
+        },
+        {
+          "name": "C#",
+          "level": 75
+        }
       ],
       "frameworks": [
-        { "name": "Spring Boot", "level": 88 },
-        { "name": "Node.js & Express", "level": 85 },
-        { "name": "Angular", "level": 80 },
-        { "name": ".NET Framework", "level": 75 }
+        {
+          "name": "Spring Boot",
+          "level": 88
+        },
+        {
+          "name": "Node.js & Express",
+          "level": 85
+        },
+        {
+          "name": "Angular",
+          "level": 80
+        },
+        {
+          "name": "Micronaut",
+          "level": 82
+        }
       ],
       "databases": [
-        { "name": "Apache Kafka", "level": 88 },
-        { "name": "Relational Databases (MySQL, PostgreSQL)", "level": 85 },
-        { "name": "NoSQL Databases (MongoDB, Redis)", "level": 80 }
+        {
+          "name": "Apache Kafka",
+          "level": 88
+        },
+        {
+          "name": "Relational Databases (MySQL, PostgreSQL)",
+          "level": 85
+        },
+        {
+          "name": "NoSQL Databases (MongoDB, Redis)",
+          "level": 80
+        }
       ],
       "architecture": [
-        { "name": "Microservices Architecture", "level": 92 },
-        { "name": "SOLID Principles", "level": 92 },
-        { "name": "Event-Driven Architecture", "level": 90 },
-        { "name": "Domain-Driven Design", "level": 85 }
+        {
+          "name": "Microservices Architecture",
+          "level": 92
+        },
+        {
+          "name": "SOLID Principles",
+          "level": 92
+        },
+        {
+          "name": "Event-Driven Architecture",
+          "level": 90
+        },
+        {
+          "name": "Domain-Driven Design",
+          "level": 85
+        }
       ],
       "devops": [
-        { "name": "Git & Version Control", "level": 90 },
-        { "name": "CI/CD Pipelines", "level": 85 },
-        { "name": "Azure Cloud", "level": 78 },
-        { "name": "OpenShift", "level": 75 }
+        {
+          "name": "Git & Version Control",
+          "level": 90
+        },
+        {
+          "name": "CI/CD Pipelines",
+          "level": 85
+        },
+        {
+          "name": "Azure Cloud",
+          "level": 78
+        },
+        {
+          "name": "OpenShift",
+          "level": 75
+        }
       ],
       "methodologies": [
-        { "name": "Agile Methodologies", "level": 90 },
-        { "name": "TDD & ATDD", "level": 88 },
-        { "name": "Code Review & Best Practices", "level": 88 },
-        { "name": "OpenAPI & AsyncAPI", "level": 85 }
+        {
+          "name": "Agile Methodologies",
+          "level": 90
+        },
+        {
+          "name": "TDD & ATDD",
+          "level": 88
+        },
+        {
+          "name": "Code Review & Best Practices",
+          "level": 88
+        },
+        {
+          "name": "OpenAPI & AsyncAPI",
+          "level": 85
+        }
+      ],
+      "artificialIntelligence": [
+        {
+          "name": "Generative AI (LLMs, Prompt Engineering)",
+          "level": 82
+        },
+        {
+          "name": "AI Agent Architecture & Design",
+          "level": 80
+        }
       ]
     },
     "soft": [
       "Research & Scientific Writing",
       "Problem Solving & Analysis",
       "Technical Leadership",
-      "Cross-functional Collaboration", 
+      "Cross-functional Collaboration",
       "Agile Methodologies",
       "Continuous Learning",
       "Project Management",
