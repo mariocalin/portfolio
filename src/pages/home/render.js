@@ -1,4 +1,5 @@
 const { defaultRenderer } = require('../../utils/nunjucks');
+const { loadAllMarkdownPosts } = require('../../utils/markdown');
 const fs = require('fs');
 const path = require('path');
 
@@ -15,15 +16,16 @@ class HomeRenderer {
       profile: this.getProfileData(),
       featuredProjects: this.getFeaturedProjects(),
       recentPosts: this.getRecentPosts(),
+      latestPost: this.getLatestPost(),
     });
   }
 
   getProfileData() {
-      const profilePath = path.join(__dirname, 'profile-data.json');
-      const profileData = fs.readFileSync(profilePath, 'utf8');
-      const parsedData = JSON.parse(profileData);
-      
-      return parsedData.profile;    
+    const profilePath = path.join(__dirname, 'profile-data.json');
+    const profileData = fs.readFileSync(profilePath, 'utf8');
+    const parsedData = JSON.parse(profileData);
+
+    return parsedData.profile;
   }
 
   getFeaturedProjects() {
@@ -49,6 +51,17 @@ class HomeRenderer {
       console.error('Error loading recent posts:', error);
       // Fallback to empty array if JSON file is not found or invalid
       return [];
+    }
+  }
+
+  getLatestPost() {
+    try {
+      const postsDir = path.join(__dirname, '..', 'blog', 'posts');
+      const posts = loadAllMarkdownPosts(postsDir);
+      return posts.length > 0 ? posts[0] : null;
+    } catch (error) {
+      console.error('Error loading latest post:', error);
+      return null;
     }
   }
 }
