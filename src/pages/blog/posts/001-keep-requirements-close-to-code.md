@@ -2,7 +2,7 @@
 title: 'Keep your requirements close to the code'
 slug: 'keep-requirements-close-to-code'
 date: '2025-10-19'
-excerpt: 'An exploration of domain-driven design principles in Java, demonstrating how value objects can encapsulate business requirements directly within the code structure, enhancing maintainability and reducing cognitive complexity.'
+excerpt: 'An exploration of domain-driven design in Java, showing how value objects encapsulate business requirements directly in the code to improve maintainability.'
 readingTime: '12'
 tags:
   ['java', 'ddd', 'domain-driven-design', 'value-objects', 'clean-code', 'software-architecture']

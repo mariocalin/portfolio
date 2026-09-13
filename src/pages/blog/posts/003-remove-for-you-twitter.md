@@ -2,7 +2,7 @@
 title: 'Taking Back Control: How to Remove the "For You" Tab from X.com'
 slug: 'remove-for-you-twitter'
 date: '2025-12-21'
-excerpt: 'The "For You" tab on X promotes polarization and endless scrolling through emotionally charged content. Learn how to eliminate this algorithmic feed using browser scripts, giving you control over what you consume by focusing on your follows and lists.'
+excerpt: 'The "For You" tab on X promotes polarization and endless scrolling. Learn how to remove it with browser scripts and take back control of your feed.'
 readingTime: '6'
 tags:
   ['productivity', 'browser-scripts', 'social-media', 'digital-wellbeing', 'user-control']

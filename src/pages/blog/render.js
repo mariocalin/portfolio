@@ -14,12 +14,15 @@ class BlogRenderer {
       ...post,
       tags: post.tags ? (Array.isArray(post.tags) ? post.tags : [post.tags]) : []
     }));
-    
+
     const allTags = this.extractAllTags(normalizedPosts);
-    
+
     return this.renderer.render('blog/index.njk', {
       title: 'Blog',
       currentPage: 'blog',
+      metaTitle: 'Blog - Mario Calín',
+      metaDescription: 'Technical insights and experiences from backend engineering.',
+      canonicalPath: '/blog/',
       posts: normalizedPosts,
       allTags: allTags,
     });
@@ -27,7 +30,7 @@ class BlogRenderer {
 
   extractAllTags(posts) {
     const tagCount = {};
-    
+
     posts.forEach(post => {
       if (post.tags) {
         // Ensure tags is always an array
@@ -40,7 +43,7 @@ class BlogRenderer {
         });
       }
     });
-    
+
     return Object.entries(tagCount)
       .map(([name, count]) => ({ name, count }))
       .sort((a, b) => b.count - a.count); // Sort by count, most used first
@@ -50,6 +53,10 @@ class BlogRenderer {
     return this.renderer.render('blog/post.njk', {
       title: post.title,
       currentPage: 'blog',
+      metaTitle: post.title,
+      metaDescription: post.excerpt,
+      canonicalPath: `/blog/${post.slug}/`,
+      ogType: 'article',
       post: post,
     });
   }

@@ -2,7 +2,7 @@
 title: 'Why Every Project Needs a Developer Guide (And How AI Makes It Easier)'
 slug: 'why-every-project-needs-developer-guide'
 date: '2025-10-26'
-excerpt: 'Ever joined a new project and felt completely lost? A good developer guide can make the difference between a smooth onboarding and weeks of frustration. Here is why every project should have one and how modern AI tools make creating them easier than ever.'
+excerpt: 'Ever joined a project and felt completely lost? A good developer guide turns weeks of frustration into a smooth onboarding, and AI makes it easier to create.'
 readingTime: '8'
 tags:
   ['developer-experience', 'onboarding', 'documentation', 'team-productivity', 'ai-tools', 'software-development']

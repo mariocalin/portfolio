@@ -2,7 +2,7 @@
 title: 'A Paradigm Shift: Rethinking Software Development in the Age of AI'
 slug: 'a-paradigm-shift'
 date: '2026-09-13'
-excerpt: 'Artificial intelligence is not a passing trend—it is reshaping what it means to be a software developer. From how we work to how we learn and hire, here are four uncomfortable questions we need to start answering.'
+excerpt: 'Artificial intelligence is reshaping what it means to be a software developer. Four uncomfortable questions about work, hiring, and learning, answered.'
 readingTime: '7'
 tags:
   ['ai', 'software-development', 'future-of-work', 'career', 'learning']

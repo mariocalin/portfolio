@@ -3,15 +3,10 @@
 {% block title %}{{ post.title }} - My Portfolio{% endblock %}
 
 {% block head %}
-    <meta name="description" content="{{ post.excerpt | truncate(160) }}">
     <meta name="keywords" content="{{ post.tags | join(', ') }}">
     <meta name="author" content="Mario">
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="{{ site.baseUrl }}/blog/{{ post.slug }}/">
-    <meta property="og:title" content="{{ post.title }}">
-    <meta property="og:description" content="{{ post.excerpt | truncate(160) }}">
+    <!-- Article-specific Open Graph tags (og:title/description/url/image/type come from base.njk) -->
     <meta property="article:published_time" content="{{ post.date }}">
     <meta property="article:author" content="Mario">
     {% for tag in post.tags %}
@@ -19,10 +14,11 @@
     {% endfor %}
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary">
-    <meta property="twitter:url" content="{{ site.baseUrl }}/blog/{{ post.slug }}/">
-    <meta property="twitter:title" content="{{ post.title }}">
-    <meta property="twitter:description" content="{{ post.excerpt | truncate(160) }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="{{ site.baseUrl }}/blog/{{ post.slug }}/">
+    <meta name="twitter:title" content="{{ post.title }}">
+    <meta name="twitter:description" content="{{ post.excerpt | truncate(160) }}">
+    <meta name="twitter:image" content="{{ metaImage | default(site.baseUrl + '/assets/profile.jpg') }}">
 
     <!-- Highlight.js CSS for syntax highlighting -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css" integrity="sha512-0aPQyyeZrWj9sCA46UlmWgKOP0mUipLQ6OZXu8l4IcAmD2u31EPEy9VcIMvl7SoAaKe8bLXZhYoMaE/in+gcgA==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
