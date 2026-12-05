@@ -123,21 +123,6 @@ function parseFrontmatter(frontmatter) {
         i--; // Adjust for the outer loop increment
       }
     }
-    // Handle YAML array format (starting with -)
-    else if (value === '' && i + 1 < lines.length && lines[i + 1].trim().startsWith('-')) {
-      value = [];
-      i++;
-      
-      while (i < lines.length && lines[i].trim().startsWith('-')) {
-        const arrayItem = lines[i].trim().substring(1).trim();
-        const cleanItem = arrayItem.replace(/^['"]|['"]$/g, '');
-        if (cleanItem) {
-          value.push(cleanItem);
-        }
-        i++;
-      }
-      i--; // Adjust for the outer loop increment
-    }
     // Handle regular string values
     else {
       // Remove surrounding quotes
