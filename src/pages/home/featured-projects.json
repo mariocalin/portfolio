@@ -27,8 +27,8 @@
     },
     {
       "title": "Banking Transactions Challenge",
-      "description": "Technical challenge for a banking sector client focused on transaction management and financial operations. Implements domain-driven design, comprehensive unit testing, and integration testing following industry best practices. Demonstrates clean architecture, SOLID principles, robust financial data handling, and secure transaction processing patterns.",
-      "role": "Backend Developer",
+      "description": "Take-home technical challenge from a hiring process in the banking sector, focused on transaction management and financial operations. Implements domain-driven design, comprehensive unit testing, and integration testing following industry best practices. Demonstrates clean architecture, SOLID principles, robust financial data handling, and secure transaction processing patterns.",
+      "role": "Author",
       "technologies": ["Java", "Spring Boot", "JUnit", "Mockito", "Maven", "OpenAPI", "H2 Database"],
       "links": [
         {
