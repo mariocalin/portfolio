@@ -2,12 +2,16 @@
   "projects": [
     {
       "title": "INDIe",
-      "description": "An innovative authoring tool that facilitates the creation of accessible digital resources for learning. Led by UPCT, this platform enables educators to develop inclusive educational content and has been nominated for the VII Discapnet Awards for Accessible Technologies. Over 400 open educational resources are available in the INDIeOpen repository, with more than 61,000 visits since 2021.",
+      "description": "An authoring tool for creating accessible digital learning resources, built across two Erasmus+ projects coordinated by UPCT: INDIe (2018–2021) and INDIe4All (2020–2023), which focused on accessibility for students with disabilities. The platform enables educators to develop inclusive educational content and has been nominated for the VII Discapnet Awards for Accessible Technologies. Over 400 open educational resources are available in the INDIeOpen repository, with more than 61,000 visits since 2021.",
       "role": "Software Engineer (full stack)",
       "technologies": ["Java", "Spring Boot", "Spring Cloud", "MongoDB", "MySQL", "NodeJS", "Angular", "Azure"],
       "links": [
         {
-          "title": "Project description",
+          "title": "INDIe (2018–2021)",
+          "url": "https://portalinvestigacion.upct.es/proyectos/550480/detalle"
+        },
+        {
+          "title": "INDIe4All (2020–2023)",
           "url": "https://portalinvestigacion.upct.es/proyectos/550477/detalle"
         },
         {
