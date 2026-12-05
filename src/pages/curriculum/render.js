@@ -29,7 +29,7 @@ class CurriculumRenderer {
    */
   buildJsonLd() {
     const { profile, experience, education, skills } = curriculumData;
-    const currentJobs = experience.filter(job => /current/i.test(job.endDate));
+    const currentJobs = experience.filter(job => /current|present/i.test(job.endDate));
     const knowsAbout = Object.values(skills.technical)
       .flat()
       .map(skill => skill.name);

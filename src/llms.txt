@@ -1,7 +1,7 @@
 # Mario Calín Sánchez
 
-> Backend Engineer & Fullstack Developer with 9+ years of experience building scalable
-> systems in Java, Golang, event-driven architectures, and microservices.
+> Senior Backend Engineer & Tech Lead with 10+ years of experience building distributed
+> systems in Go and Java, event-driven architectures with Kafka, and microservices.
 
 This site is the personal portfolio, technical blog, and resume of Mario Calín Sánchez.
 

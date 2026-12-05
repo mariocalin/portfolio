@@ -1,26 +1,29 @@
 {
   "profile": {
     "name": "Mario Calín Sánchez",
-    "title": "Backend Engineer & Fullstack Developer",
+    "title": "Senior Backend Engineer & Tech Lead",
     "email": "mariocalmsc@protonmail.com",
     "location": "Murcia, Spain",
     "linkedin": "https://www.linkedin.com/in/mario-calin-sanchez/",
     "github": "https://github.com/mariocalin",
-    "summary": "Experienced software engineer with 9+ years developing scalable enterprise solutions across diverse industries including retail, education, and ecommerce. Proven track record in leading technical implementations using Java, Golang, and modern web technologies. Strong expertise in microservices architecture, event-driven systems, and agile methodologies. Demonstrated ability to deliver high-quality software solutions while mentoring teams and driving best practices. Committed to continuous learning and staying current with emerging technologies to provide maximum value to organizations."
+    "cv": "/assets/cv/Mario-Calin-Sanchez-CV.pdf",
+    "summary": "Senior Backend Engineer and Tech Lead with 10+ years of experience building distributed systems in Go and Java. Currently leading a 10-person team that builds an event-driven order management platform in Go processing up to 10,000 orders/day. Strong background in Kafka, contract-first APIs (OpenAPI/AsyncAPI), Domain-Driven Design and test-driven development, with a track record of mentoring engineers and driving architectural decisions."
   },
   "experience": [
     {
-      "company": "Accenture Song",
-      "position": "Software Engineer",
+      "company": "Accenture Song (Mindcurv Group SL)",
+      "position": "Backend Engineer & Tech Lead",
       "startDate": "April 2024",
-      "endDate": "Currently",
-      "description": "Backend software engineer specializing in Golang-based technologies for scalable ecommerce solutions.",
+      "endDate": "Present",
+      "description": "Tech lead of a 10-person team building an event-driven order management platform in Go for a large ecommerce business.",
       "achievements": [
-        "Developed scalable solutions for ecommerce systems using Event-Driven Architectures (EDAs)",
-        "Implemented microservices architecture using Golang",
-        "Applied Mindcurv's best practices in software development",
-        "Utilized agile methodologies with CI/CD processes for continuous delivery",
-        "Applied generative AI techniques to enhance software development processes"
+        "Tech lead of a 10-person team: 5 Go projects, the largest with 23 microservices; mentoring all developers, including 3 juniors",
+        "Platform processes 6,000–10,000 orders/day (up to 70,000 Kafka messages/day), from order creation to completed payment in under 10 seconds",
+        "Designed the asynchronous messaging layer across 30+ Kafka topics: transactional outbox, DLQs, per-key ordering via partitioning and Schema Registry evolution with compatibility rules",
+        "Designed saga orchestration on a durable workflow engine for order creation, pricing and payment flows, with automatic retries",
+        "Contributor to every internal Go library shared by all the team's services; observability with OpenTelemetry, Prometheus and Grafana",
+        "Led library evaluations, e.g. benchmarking a pure-Go PDF generator (Maroto) against headless Chromium for speed and memory footprint",
+        "AI-assisted development with coding agents integrated with GitHub Copilot and the GitHub ecosystem"
       ]
     },
     {
@@ -28,10 +31,11 @@
       "position": "Software Engineer",
       "startDate": "April 2022",
       "endDate": "April 2024",
-      "description": "Backend software engineer for large retail sector companies, focusing on scalable and distributed architectures.",
+      "description": "Backend software engineer at a software consultancy, working on four projects over two years: fashion retail, automotive and gaming clients, plus an internal product for the consultancy.",
       "achievements": [
-        "Defined and developed applications with contract-based web services (OpenAPI and AsyncAPI)",
-        "Implemented solutions using Java latest versions with relational and non-relational databases",
+        "Built Sign in with Apple and improved Google sign-in (OAuth 2.0 / OpenID Connect) for a gaming company's cross-game account system (\"one account for all games\"), alongside Facebook and Discord",
+        "Defined and developed contract-first services with OpenAPI and AsyncAPI",
+        "Implemented solutions using recent Java versions with relational and non-relational databases",
         "Designed scalable architectures: microservices, event-based architectures, and modularization",
         "Applied best practices: SOLID principles, TDD, ATDD, and agile methodologies with CI/CD"
       ]
@@ -46,7 +50,8 @@
         "Developed web services using ExpressJS and TypeScript",
         "Built web applications with Angular 11 and database integration",
         "Implemented contract-based web services following OpenAPI specifications",
-        "Applied agile methodologies, CI/CD processes, and best practices (SOLID, TDD)"
+        "Introduced unit testing to a codebase that had none and led test-driven development (TDD) initiatives",
+        "Promoted the repository pattern and hexagonal architecture abstractions to decouple business logic from infrastructure"
       ]
     },
     {
@@ -56,6 +61,7 @@
       "endDate": "September 2021",
       "description": "Development team member for the INDIE project (2018-1-ES01-KA201-050924), an open source educational platform for the European Union.",
       "achievements": [
+        "Platform used to publish 400+ open educational resources with 61,000+ visits since 2021; nominated for the VII Discapnet Awards for Accessible Technologies",
         "Developed Java 11 microservices platform using SpringCloud with Azure",
         "Created web applications with ExpressJS and Angular 11",
         "Built digital content creation and sharing platform for educational communities",
@@ -71,21 +77,21 @@
       "achievements": [
         "Conducted research on Green Software Systems and Engineering methodologies",
         "Assessed company involvement with sustainability criteria in software development",
-        "Developed web services and applications using Java 8 and JAX-RS 1.19",
+        "Developed web services and applications using Java 8 and JAX-RS (Jersey 1.19)",
         "Worked with relational databases and applied software engineering best practices"
       ]
     },
     {
       "company": "Smartway Studio SL",
-      "position": "Software Engineer",
+      "position": "Lead Software Engineer",
       "startDate": "June 2015",
       "endDate": "July 2017",
-      "description": "Full-stack developer specializing in web and cross-platform mobile application development.",
+      "description": "Full-stack developer at a software studio. Became lead architect of the company's main product: an ISO 9001 quality management system for healthcare centres and blood banks.",
       "achievements": [
+        "Lead architect of an ISO 9001 quality management system for healthcare centres and blood banks; led and implemented all development initiatives",
+        "The system was deployed in 5+ healthcare centres across different Spanish regions during my time at the company",
         "Developed C# web projects using .NET Framework and Entity Framework",
-        "Created cross-platform mobile applications with Ionic Framework and Angular",
-        "Built mobile solutions using Appcelerator Titanium",
-        "Managed CMS content and provided comprehensive full-stack development services"
+        "Built a mobile application with Appcelerator Titanium; cross-platform apps with Ionic Framework and Angular"
       ]
     }
   ],
@@ -102,7 +108,7 @@
       "degree": "Degree in Computer Science in Software Engineering",
       "startDate": "2009",
       "endDate": "2016",
-      "description": "Comprehensive education in software engineering principles, methodologies, and technologies. Overall grade: 7.4/10."
+      "description": "Comprehensive education in software engineering principles, methodologies, and technologies."
     }
   ],
   "achievements": [
@@ -164,7 +170,7 @@
           "title": "Aplicaciones móviles para el cuidado, actividad física y salud del perro",
           "description": "Magazine article published in Revista Consulta de Difusión Veterinaria. Authors: Mario Calín, Ángel Toval, José Luis Fernández-Alemán, Ambrosio Toval.",
           "organization": "Revista Consulta de Difusión Veterinaria",
-          "details": "ISSN 11350598, No239 pp.43-48, April 2017",
+          "details": "ISSN 1135-0598, No. 239 pp.43-48, April 2017",
           "context": "Bachelor's Degree Studies",
           "relatedTo": "Degree in Computer Science in Software Engineering"
         }
@@ -189,120 +195,100 @@
     "technical": {
       "languages": [
         {
-          "name": "Java",
-          "level": 90
+          "name": "Java"
         },
         {
-          "name": "Golang",
-          "level": 90
+          "name": "Golang"
         },
         {
-          "name": "TypeScript",
-          "level": 88
+          "name": "TypeScript"
         },
         {
-          "name": "JavaScript",
-          "level": 85
+          "name": "JavaScript"
         },
         {
-          "name": "C#",
-          "level": 75
+          "name": "C#"
         }
       ],
       "frameworks": [
         {
-          "name": "Spring Boot",
-          "level": 88
+          "name": "Spring Boot"
         },
         {
-          "name": "Node.js & Express",
-          "level": 85
+          "name": "Node.js & Express"
         },
         {
-          "name": "Angular",
-          "level": 80
+          "name": "Angular"
         },
         {
-          "name": "Micronaut",
-          "level": 82
+          "name": "Micronaut"
         }
       ],
       "databases": [
         {
-          "name": "Apache Kafka",
-          "level": 88
+          "name": "Apache Kafka"
         },
         {
-          "name": "Relational Databases (MySQL, PostgreSQL)",
-          "level": 85
+          "name": "Relational Databases (MySQL, PostgreSQL)"
         },
         {
-          "name": "NoSQL Databases (MongoDB, Redis)",
-          "level": 80
+          "name": "NoSQL Databases (MongoDB, Redis)"
         }
       ],
       "architecture": [
         {
-          "name": "Microservices Architecture",
-          "level": 92
+          "name": "Microservices Architecture"
         },
         {
-          "name": "SOLID Principles",
-          "level": 92
+          "name": "SOLID Principles"
         },
         {
-          "name": "Event-Driven Architecture",
-          "level": 90
+          "name": "Event-Driven Architecture"
         },
         {
-          "name": "Domain-Driven Design",
-          "level": 85
+          "name": "Domain-Driven Design"
         }
       ],
       "devops": [
         {
-          "name": "Git & Version Control",
-          "level": 90
+          "name": "Git & Version Control"
         },
         {
-          "name": "CI/CD Pipelines",
-          "level": 85
+          "name": "CI/CD Pipelines"
         },
         {
-          "name": "Azure Cloud",
-          "level": 78
+          "name": "Azure Cloud"
         },
         {
-          "name": "OpenShift",
-          "level": 75
+          "name": "OpenShift"
+        },
+        {
+          "name": "OpenTelemetry"
+        },
+        {
+          "name": "Prometheus & Grafana"
         }
       ],
       "methodologies": [
         {
-          "name": "Agile Methodologies",
-          "level": 90
+          "name": "Agile Methodologies"
         },
         {
-          "name": "TDD & ATDD",
-          "level": 88
+          "name": "TDD & ATDD"
         },
         {
-          "name": "Code Review & Best Practices",
-          "level": 88
+          "name": "Code Review & Best Practices"
         },
         {
-          "name": "OpenAPI & AsyncAPI",
-          "level": 85
+          "name": "OpenAPI & AsyncAPI"
         }
       ],
       "artificialIntelligence": [
         {
-          "name": "Generative AI (LLMs, Prompt Engineering)",
-          "level": 82
+          "name": "Generative AI (LLMs, Prompt Engineering)"
         },
         {
-          "name": "AI Agent Architecture & Design",
-          "level": 80
+          "name": "AI coding agents (GitHub Copilot)"
         }
       ]
     },
@@ -311,7 +297,6 @@
       "Problem Solving & Analysis",
       "Technical Leadership",
       "Cross-functional Collaboration",
-      "Agile Methodologies",
       "Continuous Learning",
       "Project Management",
       "Requirements Engineering",

@@ -1,13 +1,14 @@
 {
   "profile": {
     "name": "Mario Calín Sánchez",
-    "title": "Backend Engineer & Fullstack Developer",
-    "bio": "Backend engineer passionate about building <strong>robust, scalable systems</strong> using <em>Java</em>, <em>Golang</em>, and <em>TypeScript</em>. I focus on <strong>clean architecture</strong>, comprehensive testing, and applying <em>Domain-Driven Design</em> principles. Experienced in <strong>event-driven architectures</strong> and microservices. Additionally skilled in fullstack development with <em>Angular</em> and modern web technologies, with a strong foundation in <strong>best practices</strong> that ensure maintainable and reliable software solutions.",
+    "title": "Senior Backend Engineer & Tech Lead",
+    "bio": "Senior backend engineer and tech lead building <strong>event-driven, distributed systems</strong> in <em>Go</em> and <em>Java</em>. I currently lead a 10-person team building an order management platform of 23 microservices on <em>Kafka</em>, processing up to 10,000 orders/day. I care about <strong>clean architecture</strong>, <em>Domain-Driven Design</em> and tests that let teams change code with confidence.",
     "avatar": "/assets/profile.jpg",
     "social": {
       "github": "https://github.com/mariocalin",
       "linkedin": "https://www.linkedin.com/in/mario-calin-sanchez/",
-      "email": "mariocalmsc@protonmail.com"
+      "email": "mariocalmsc@protonmail.com",
+      "cv": "/assets/cv/Mario-Calin-Sanchez-CV.pdf"
     }
   }
 }

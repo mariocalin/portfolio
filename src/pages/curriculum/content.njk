@@ -13,7 +13,10 @@
                     <div class="col-lg-8">
                         <h1 class="display-4 fw-bold mb-3 text-dark">{{ profile.name }}</h1>
                         <h2 class="h4 text-secondary mb-3">{{ profile.title }}</h2>
-                        <p class="lead mb-0 text-muted">{{ profile.summary }}</p>
+                        <p class="lead mb-4 text-muted">{{ profile.summary }}</p>
+                        <a href="{{ profile.cv }}" download class="btn btn-primary btn-lg">
+                            <i class="fas fa-file-arrow-down me-2" aria-hidden="true"></i>Download CV (PDF)
+                        </a>
                     </div>
                     <div class="col-lg-4">
                         <div class="bg-white border shadow-sm rounded p-4 mt-4 mt-lg-0">
@@ -176,10 +179,10 @@
                                                                         </span>
                                                                     {% endif %}
                                                                     {% if item.doi %}
-                                                                        <span class="badge bg-info-subtle text-info">
+                                                                        <a class="badge bg-info-subtle text-info text-decoration-none" href="https://doi.org/{{ item.doi }}" target="_blank" rel="noopener">
                                                                             <i class="fas fa-link me-1"></i>
                                                                             DOI: {{ item.doi }}
-                                                                        </span>
+                                                                        </a>
                                                                     {% endif %}
                                                                     {% if item.details %}
                                                                         <span class="badge bg-primary-subtle text-primary">
@@ -254,17 +257,11 @@
                                                                 <i class="fas fa-brain me-2"></i>Artificial Intelligence
                                                             {% endif %}
                                                         </h6>
-                                                        {% for skill in categorySkills %}
-                                                            <div class="skill-item mb-3">
-                                                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                                                    <span class="fw-medium text-dark small">{{ skill.name }}</span>
-                                                                    <span class="badge bg-primary-subtle text-primary small">{{ skill.level }}%</span>
-                                                                </div>
-                                                                <div class="progress" style="height: 6px;">
-                                                                    <div class="progress-bar bg-primary" role="progressbar" style="width: {{ skill.level }}%" aria-valuenow="{{ skill.level }}" aria-valuemin="0" aria-valuemax="100"></div>
-                                                                </div>
-                                                            </div>
-                                                        {% endfor %}
+                                                        <div class="d-flex flex-wrap gap-2">
+                                                            {% for skill in categorySkills %}
+                                                                <span class="badge bg-primary-subtle text-primary fw-medium px-3 py-2">{{ skill.name }}</span>
+                                                            {% endfor %}
+                                                        </div>
                                                     </div>
                                                 </div>
                                             {% endfor %}
