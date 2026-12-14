@@ -1,7 +1,8 @@
 # Mario Calín Sánchez
 
-> Senior Backend Engineer & Tech Lead with 10+ years of experience building distributed
-> systems in Go and Java, event-driven architectures with Kafka, and microservices.
+> Senior Backend Engineer & Tech Lead with 10+ years in software development, building
+> distributed systems in Go (current role) and Java (previous roles), event-driven
+> architectures with Kafka, and microservices.
 
 This site is the personal portfolio, technical blog, and resume of Mario Calín Sánchez.
 
