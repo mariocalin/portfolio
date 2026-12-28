@@ -26,6 +26,19 @@
       "image": "/assets/projects/indie.jpg"
     },
     {
+      "title": "Blablakar",
+      "description": "A car-sharing application, still in progress, that shows how I design a Java backend. All the business logic lives in a core module that does not depend on any framework, with DDD, CQRS and layer rules checked by ArchUnit. The Angular client is one more module of the same build, so everything ships as a single deployable. I own the architecture and the design decisions; most of the code is written by AI coding agents under my direction, starting from a base I wrote. Not affiliated with BlaBlaCar.",
+      "role": "Author (architecture and design)",
+      "technologies": ["Java 27", "Spring Boot 4", "MariaDB", "Angular", "OpenTelemetry", "Testcontainers", "Cucumber", "Docker", "GitHub Actions", "AI coding agents"],
+      "links": [
+        {
+          "title": "GitHub",
+          "url": "https://github.com/mariocalin/blablakar"
+        }
+      ],
+      "image": "/assets/projects/blablakar.png"
+    },
+    {
       "title": "Banking Transactions Challenge",
       "description": "Take-home technical challenge from a hiring process in the banking sector, focused on transaction management and financial operations. Implements domain-driven design, comprehensive unit testing, and integration testing following industry best practices. Demonstrates clean architecture, SOLID principles, robust financial data handling, and secure transaction processing patterns.",
       "role": "Author",
